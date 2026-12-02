@@ -6,7 +6,7 @@ import { Reveal } from "./Reveal";
 /** Drop the photo at public/media/about/dog.jpg; it shows up once the file exists. */
 const DOG_PHOTO = "/media/about/dog.jpg";
 /** Photo of me, shown under the intro text. */
-const ME_PHOTO = "/media/about/me.jpg";
+const ME_PHOTO = "/media/about/headshot.jpg";
 /** The dog's name, shown under the photo. */
 const DOG_NAME = "Coco";
 
@@ -66,8 +66,8 @@ export function About() {
             <Image
               src={ME_PHOTO}
               alt="Ronald Wen"
-              width={959}
-              height={711}
+              width={400}
+              height={400}
               className="h-auto w-full"
             />
           </span>
