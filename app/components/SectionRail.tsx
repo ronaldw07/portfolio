@@ -43,7 +43,10 @@ export function SectionRail({ headings }: { headings: Heading[] }) {
             <li key={heading.id}>
               <a
                 href={`#${heading.id}`}
-                className="block text-[13px] leading-snug transition-colors duration-200"
+                aria-current={isActive ? "location" : undefined}
+                className={`block text-[13px] leading-snug transition-colors duration-200 ${
+                  isActive ? "font-semibold underline decoration-1 underline-offset-4" : ""
+                }`}
                 style={{ color: isActive ? "var(--foreground)" : "var(--faint)" }}
               >
                 {heading.title}
