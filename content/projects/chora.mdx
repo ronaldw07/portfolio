@@ -13,8 +13,8 @@ links:
   - { label: "Source", href: "https://github.com/ronaldw07/boring.notch" }
   - { label: "Upstream", href: "https://github.com/TheBoredTeam/boring.notch" }
 metrics:
-  - { value: "29", label: "versions shipped since September 2026" }
-  - { value: "19", label: "signed releases delivered by in-app auto-update" }
+  - { value: "30", label: "versions shipped since September 2026" }
+  - { value: "20", label: "signed releases delivered by in-app auto-update" }
   - { value: "50+", label: "testers whose feedback shaped the roadmap" }
 order: 1
 ---
@@ -100,6 +100,16 @@ and Outlook all work with no sign-in at all, and an Add account button opens
 the Mac's own setup screen. Signing in with Google is a single optional button
 for the extras macOS can't do: answering invites, Meet links, event colors and
 Google Tasks.
+
+That choice had a cost I found by using it: the Mac pulls from Google only
+every few minutes, and when Google quietly signed my Mac out, every move I made
+in Chora snapped back with no explanation. So 0.11 does two things. Chora now
+notices when a move gets thrown away and says how to fix it, which helps every
+account, not just Google. And people who sign in with Google get live reads
+layered on top of the Mac's events instead of replacing them: changes from a
+phone show within seconds, a drag reaches Google in about a second, and each
+calendar keeps its Google color, with no duplicate events. Without signing in,
+nothing changes.
 
 ### Task times Google won't store
 
