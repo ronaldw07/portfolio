@@ -13,8 +13,8 @@ links:
   - { label: "Source", href: "https://github.com/ronaldw07/boring.notch" }
   - { label: "Upstream", href: "https://github.com/TheBoredTeam/boring.notch" }
 metrics:
-  - { value: "30", label: "versions shipped since September 2026" }
-  - { value: "20", label: "signed releases delivered by in-app auto-update" }
+  - { value: "31", label: "versions shipped since September 2026" }
+  - { value: "21", label: "signed releases delivered by in-app auto-update" }
   - { value: "50+", label: "testers whose feedback shaped the roadmap" }
 order: 1
 ---
@@ -109,7 +109,9 @@ account, not just Google. And people who sign in with Google get live reads
 layered on top of the Mac's events instead of replacing them: changes from a
 phone show within seconds, a drag reaches Google in about a second, and each
 calendar keeps its Google color, with no duplicate events. Without signing in,
-nothing changes.
+nothing changes. Using it for a day showed a drag could still flicker back while
+the save went through, so 0.11.1 shows the drop at once and keeps it there, and
+retries when Google says requests came too fast instead of dropping the move.
 
 ### Task times Google won't store
 
