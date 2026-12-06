@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { site } from "@/lib/site";
+import { Dot } from "./Dot";
 
 const MAX_PARTICLES = 4200;
 const DOT_SIZE = 1.8;
@@ -202,6 +203,14 @@ export function Intro() {
     <section ref={sectionRef} className="relative h-[75svh] w-full overflow-hidden">
       <p className="sr-only">{site.name}</p>
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
+      <p className="absolute inset-x-6 bottom-24 flex items-center justify-center gap-2.5 text-center text-[14px] text-foreground">
+        <Dot live />
+        <span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">Now</span>
+          <span className="mx-2 text-faint">/</span>
+          {site.now}
+        </span>
+      </p>
       <a
         href="#intro-end"
         className="scroll-cue absolute bottom-10 left-1/2 -translate-x-1/2 font-mono text-[11px] uppercase tracking-[0.2em] text-faint"

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { navLinks, site } from "@/lib/site";
+import { Dot } from "./Dot";
 
 export function Nav() {
   const pathname = usePathname();
@@ -27,7 +28,8 @@ export function Nav() {
       }}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:px-10">
-        <Link href="/" className="pressable font-serif text-[17px] tracking-tight">
+        <Link href="/" className="pressable inline-flex items-center gap-2.5 font-serif text-[17px] tracking-tight">
+          <Dot />
           {site.name}
         </Link>
 

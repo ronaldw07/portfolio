@@ -1,8 +1,11 @@
 export const site = {
   name: "Ronald Wen",
-  role: "Product designer",
+  role: "Product designer & engineer",
   location: "San Francisco, CA",
   url: "https://ronaldwen.vercel.app",
+
+  /** What you're up to right now. Shown at the top of the home page. */
+  now: "Shipping Chora, in the Chewy AI Studio fellowship, studying at UC Irvine",
 
   /** The one line someone remembers after they close the tab. */
   positioning:
