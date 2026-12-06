@@ -2,6 +2,7 @@
 title: Mindtrail
 tagline: A visual map for your goals, with an assistant that plans and advises beside you.
 blurb: "Turn a big goal into a map of paths and stops you can see, with an assistant that helps plan it, gives advice, and edits it with you."
+outcome: "Classes, recruiting emails and goals in one plan for today"
 role: "Solo: product design, UX, and full-stack engineering"
 context: Solo, personal product
 timeline: "Aug 2026 – present"
@@ -17,7 +18,7 @@ metrics:
 order: 2
 ---
 
-## Summary
+## At a glance
 
 Mindtrail turns a big goal, like landing a design internship, into a map you
 can see. Each goal is a journey. Each journey is a few colored paths, and each
@@ -27,7 +28,7 @@ what it knows about you, and changes the map as you talk, so you watch the plan
 take shape. A Today view pulls the next steps, classes, and recruiting emails
 into one clear day. It runs locally in the browser, with no account to create.
 
-## The problem
+## A to-do list hides the shape of a big goal
 
 Big goals are vague and long, and a to-do list hides their shape. A list can't
 show that "apply to 10 companies" depends on "tailor my resume," or how far
@@ -36,14 +37,14 @@ as text, and the plan itself lives nowhere. My own week was split the same way:
 assignments in Canvas, recruiting emails in Gmail, events in Calendar, goals in
 my head. I could never see the whole plan, or what to do next.
 
-## Who it's for
+## For people chasing a months-long goal alongside school
 
 Students and early-career people working toward a goal that takes months,
 like a job search, a portfolio, or getting fit, while school and everything
 else keeps going. They need a plan they can see at a glance, advice they can
 trust, and an answer to what to do today.
 
-## What's already out there
+## Lists, Notion and chat each miss half the job
 
 - **Todoist and Apple Reminders**: fast capture and good check-off, but they
   show a flat list. Nothing shows the route to a goal or how far along you are.
@@ -56,7 +57,7 @@ trust, and an answer to what to do today.
 Mindtrail's bet: the plan should be something you can see, and the assistant
 should edit that plan directly instead of describing changes for you to make.
 
-## Design principles
+## Four rules from using it every day
 
 Four design principles came out of using it every day:
 
@@ -68,7 +69,7 @@ Four design principles came out of using it every day:
 - **Show where everything came from.** Anything created automatically shows its
   source.
 
-## Designing the AI
+## Designing an assistant that edits the plan
 
 The assistant is AI inside a workflow, not a chat window next to one. It works
 on the same map you do, which raises the stakes: a wrong answer in a chat is
@@ -90,7 +91,7 @@ you in charge at every step:
 The assistant can change your plan, but it can't take anything away without asking.
 </Callout>
 
-## The design
+## From a map of goals to a plan for today
 
 ### A map of every goal
 
@@ -164,7 +165,7 @@ keeps accepting messages while it works, and the app switches to a backup
 model when one is unavailable. All motion is short and eased, and respects
 reduced-motion settings.
 
-## Listening to users
+## Daily use drove every redesign
 
 I was Mindtrail's first daily user, and the redesign above is a record of
 that feedback: the page reload that made checked-off to-dos vanish, the route
@@ -173,13 +174,13 @@ said, and the job to-dos left over from applications that had already
 closed. Each one became a design change I could verify against the same
 screen that showed the problem.
 
-## Getting it to people
+## Local-first, with no account to create
 
 Mindtrail runs locally as a browser app, with no server to host and no
 account to create. It connects to Gmail, Google Calendar, and Canvas with your
 own sign-in, and everything it learns stays on your machine.
 
-## How I work
+## Checking every fix against the screen that showed the problem
 
 Whenever something felt wrong, I captured the screen, redesigned it, and
 checked the fix against that same screen, using my own classes, applications,

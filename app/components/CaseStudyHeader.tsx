@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Project } from "@/lib/projects";
+import { Clip } from "./Clip";
 import { ProjectLogo } from "./ProjectLogo";
 import { Reveal } from "./Reveal";
 
@@ -33,7 +34,15 @@ export function CaseStudyHeader({ project }: { project: Project }) {
         </p>
       </Reveal>
 
-      {project.cover && (
+      {project.video && (
+        <Reveal delay={40}>
+          <div className="mt-10 [&>figure]:mt-0">
+            <Clip src={project.video} poster={project.videoPoster} caption={project.coverAlt} priority />
+          </div>
+        </Reveal>
+      )}
+
+      {!project.video && project.cover && (
         <Reveal delay={40}>
           <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-paper">
             <Image
