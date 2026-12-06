@@ -13,8 +13,8 @@ links:
   - { label: "Source", href: "https://github.com/ronaldw07/boring.notch" }
   - { label: "Upstream", href: "https://github.com/TheBoredTeam/boring.notch" }
 metrics:
-  - { value: "32", label: "versions shipped since September 2026" }
-  - { value: "22", label: "signed releases delivered by in-app auto-update" }
+  - { value: "33", label: "versions shipped since September 2026" }
+  - { value: "23", label: "signed releases delivered by in-app auto-update" }
   - { value: "50+", label: "testers whose feedback shaped the roadmap" }
 order: 1
 ---
@@ -116,7 +116,10 @@ Side by side with Google Calendar, the rest still lagged: new events vanished fo
 a moment, deletes took a while to reach Google, colors were a faint tint, and
 switching views paused. 0.11.2 sends new events and deletes straight to Google
 with Undo, uses the exact colors Google Calendar shows, and keeps a month loaded
-so views switch instantly.
+so views switch instantly. A "Couldn't save the move" error that Google Calendar
+never shows came from dragging holidays and class schedules that can't be
+edited, so 0.11.3 does what Google does: those events stay put and still open
+on click.
 
 ### Task times Google won't store
 
@@ -296,7 +299,9 @@ timer is running, it sits next to the music instead of replacing it.
 Hover the notch and press 1 to 5 to switch tabs (or ⌥1 to ⌥5 from anywhere
 while it's open), and the calendar has Google Calendar's own shortcuts. A
 shelf holds files you drop on the notch, and clipboard history gets back
-anything you copied.
+anything you copied. In a full-screen game the notch kept opening whenever the
+pointer reached the top, so 0.11.3 lets you pick which full-screen apps keep it
+shut, with a menu bar switch to turn that on or off mid-game.
 
 ## Getting it to people
 
@@ -325,7 +330,7 @@ Chora every day, and the first things I built were the ones I kept missing.
 
 I run Chora like a small product team of one. Every change starts as a written
 plan, gets tried on my own Mac, and ships only after it works. Releases are
-small and frequent: 32 versions since September 2026, each with a
+small and frequent: 33 versions since September 2026, each with a
 plain-language changelog entry that becomes the in-app update note, the GitHub
 release, and the website's "What's new" at once. One release script builds,
 signs, and publishes each version, so shipping a fix takes minutes. Chora runs
