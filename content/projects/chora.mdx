@@ -13,8 +13,8 @@ links:
   - { label: "Source", href: "https://github.com/ronaldw07/boring.notch" }
   - { label: "Upstream", href: "https://github.com/TheBoredTeam/boring.notch" }
 metrics:
-  - { value: "31", label: "versions shipped since September 2026" }
-  - { value: "21", label: "signed releases delivered by in-app auto-update" }
+  - { value: "32", label: "versions shipped since September 2026" }
+  - { value: "22", label: "signed releases delivered by in-app auto-update" }
   - { value: "50+", label: "testers whose feedback shaped the roadmap" }
 order: 1
 ---
@@ -112,6 +112,11 @@ calendar keeps its Google color, with no duplicate events. Without signing in,
 nothing changes. Using it for a day showed a drag could still flicker back while
 the save went through, so 0.11.1 shows the drop at once and keeps it there, and
 retries when Google says requests came too fast instead of dropping the move.
+Side by side with Google Calendar, the rest still lagged: new events vanished for
+a moment, deletes took a while to reach Google, colors were a faint tint, and
+switching views paused. 0.11.2 sends new events and deletes straight to Google
+with Undo, uses the exact colors Google Calendar shows, and keeps a month loaded
+so views switch instantly.
 
 ### Task times Google won't store
 
@@ -320,7 +325,7 @@ Chora every day, and the first things I built were the ones I kept missing.
 
 I run Chora like a small product team of one. Every change starts as a written
 plan, gets tried on my own Mac, and ships only after it works. Releases are
-small and frequent: 29 versions since September 2026, each with a
+small and frequent: 32 versions since September 2026, each with a
 plain-language changelog entry that becomes the in-app update note, the GitHub
 release, and the website's "What's new" at once. One release script builds,
 signs, and publishes each version, so shipping a fix takes minutes. Chora runs
