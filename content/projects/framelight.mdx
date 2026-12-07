@@ -118,6 +118,32 @@ found by pointing the camera at group shots and portraits where the face
 box under-represented the actual subject, which is next after motion
 verification.
 
+## Redesigning the camera and gallery with a team of six
+
+Six of us build Framelight, each owning a part of the app. I took the screens
+people touch most: the photo viewer, the gallery, the zoom control and the
+on-screen guidance. My first redesigns went through a teammate who tested each
+one on their own phone before it merged.
+
+That review changed the design. My first pass put an AUTO button in the
+camera's top bar that takes the photo as soon as the framing reads "perfect".
+My teammate pointed out that "AUTO" on a camera could just as well mean auto
+exposure, zoom or shutter speed. A better label wouldn't fix a control people
+couldn't predict, so I took the button off the camera, kept the feature in
+Settings, and set it aside to redesign with the teammates working on guidance.
+
+What shipped from that work:
+
+- **A photo viewer that never covers the photo.** Its share, favorite, edit and
+  delete bars sit above and below the image and fade on tap.
+- **A gallery built for picking keepers:** favorites with a filter, a swipeable
+  filmstrip, and multi-select to favorite or delete in one go.
+- **A zoom dial instead of fixed buttons.** Hold and slide to scrub, with
+  presets matched to each phone's actual lenses.
+- **Guidance that admits what it can't see:** a level for tilt, "Can't see
+  anything" when the picture is pitch black, and "Cut off. Move left" when
+  the subject touches the edge of the frame.
+
 ## Proving the loop before launch
 
 Pre-launch. The current build is intentionally scoped to prove the
