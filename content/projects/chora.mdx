@@ -343,6 +343,18 @@ shut, with a menu bar switch to turn that on or off mid-game.
 
 <Clip src="/media/chora/clips/chora-shelf.mp4" poster="/media/chora/clips/chora-shelf.jpg" caption="Selecting and removing shelf files, then copying, deleting and undoing in clipboard history. Recorded from the replica on this site." />
 
+### Usable with VoiceOver and Reduce motion
+
+The notch is almost all icons, and VoiceOver read most of them as just
+"button". In 0.11.4 every control says what it does, and toggles like shuffle
+say whether they're on. The volume sliders were custom drawings VoiceOver
+couldn't see, so they now act as real sliders: "Spotify volume, 80%", adjusted
+with the usual swipes or arrow keys. Clipboard rows hide their trash button
+until hover, so copy and delete became VoiceOver actions on the row itself.
+With Reduce motion on, the notch fades into place instead of springing, and
+nothing bounces. I checked each label by reading back what the Mac's
+accessibility tree reports for the open notch.
+
 ## Cutting first install from a Terminal command to two clicks
 
 Chora is a free download as a .dmg for Apple silicon Macs on macOS 14 or later.
