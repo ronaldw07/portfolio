@@ -21,7 +21,7 @@ links:
 metrics:
   - { value: "32", label: "versions shipped since September 2026" }
   - { value: "22", label: "signed releases delivered by in-app auto-update" }
-  - { value: "50+", label: "testers whose feedback shaped the roadmap" }
+  - { value: "100+", label: "users whose feedback shaped the roadmap" }
 order: 1
 ---
 
@@ -73,6 +73,17 @@ meetings, and focus sessions at once.
   and no timeline you can drag around.
 
 Chora's bet: the notch should be a place to do things, not just look at them.
+
+## Where I started
+
+Chora began in September 2026 as my fork of boring.notch. Out of the box it
+showed a music player beside a week strip with a read-only list of the day's
+events, and its music visualizer moved to random values. My first change was
+making those bars follow the audio actually playing. Everything after that,
+from the per-app mixer to the calendar you can drag, grew from using it every
+day and noticing what I still had to leave the notch for.
+
+![The notch as boring.notch shipped it: a player beside a week strip that can only show events](/media/chora/start-boring-notch.png)
 
 ## Four rules for what earns a spot in the notch
 
@@ -264,7 +275,7 @@ already covered.
   why in plain words: "This calendar may be read-only."
 
 <Callout label="Next">
-Watching people use it, not just hearing back. More than 50 testers have sent
+Watching people use it, not just hearing back. More than 100 people have sent
 feedback; next is sitting with five of them while they create, edit, and delete
 events, to see where they get stuck.
 </Callout>
@@ -337,11 +348,14 @@ under the download button so nobody gets stuck. After that, signed updates
 install on their own. There's a Discord for setups and early versions, and a feedback form for
 bugs and requests.
 
-## 50+ testers set the roadmap
+## Testers stopped switching apps to check their day
 
-More than 50 people have tried Chora and told me what worked and what didn't,
-through conversations, the feedback form and the Discord. Their requests set the
-roadmap.
+More than 100 people have used Chora and told me what worked and what didn't,
+through conversations, the feedback form and the Discord. The most common
+thing they said: they stopped switching to Calendar to see what was next,
+because their day was one hover away at the top of the screen. The second:
+seeing the song and its lyrics without opening Spotify was the part they
+enjoyed most. Their requests set the roadmap.
 
 > "The notch, and especially the calendar, has been very useful." — Jayden, Chora tester
 
