@@ -18,6 +18,7 @@ export const site = {
 
   links: {
     linkedin: "https://www.linkedin.com/in/ronaldwen/",
+    resume: "/Ronald_Wen_Resume.pdf",
     github: "https://github.com/ronaldw07",
     email: "ronaldwen10@gmail.com",
   },

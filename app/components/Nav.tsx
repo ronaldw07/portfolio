@@ -46,6 +46,14 @@ export function Nav() {
             ))
           )}
           <a
+            href={site.links.resume}
+            target="_blank"
+            rel="noreferrer"
+            className="pressable link-underline text-foreground"
+          >
+            Resume
+          </a>
+          <a
             href={site.links.linkedin}
             target="_blank"
             rel="noreferrer"
