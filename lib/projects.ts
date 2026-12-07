@@ -20,6 +20,11 @@ export type ProjectMeta = {
   tagline: string;
   /** One-sentence positioning shown on the work index. */
   blurb: string;
+  /** Result-first headline that leads the project's card on the work index. */
+  outcome?: string;
+  /** A real user's words, shown on the featured card. */
+  quote?: string;
+  quoteBy?: string;
   role: string;
   context: string;
   timeline: string;
@@ -31,6 +36,9 @@ export type ProjectMeta = {
   order: number;
   cover?: string;
   coverAlt?: string;
+  /** Short looping clip shown at the top of the case study, ahead of the cover. */
+  video?: string;
+  videoPoster?: string;
   logo?: string;
 };
 
@@ -88,6 +96,9 @@ function toMeta(slug: string, data: Record<string, unknown>): ProjectMeta {
     title: asString("title", slug),
     tagline: asString("tagline"),
     blurb: asString("blurb"),
+    outcome: asString("outcome") || undefined,
+    quote: asString("quote") || undefined,
+    quoteBy: asString("quoteBy") || undefined,
     role: asString("role"),
     context: asString("context"),
     timeline: asString("timeline"),
@@ -98,6 +109,8 @@ function toMeta(slug: string, data: Record<string, unknown>): ProjectMeta {
     order: typeof data.order === "number" ? data.order : 99,
     cover: asString("cover") || undefined,
     coverAlt: asString("coverAlt") || undefined,
+    video: asString("video") || undefined,
+    videoPoster: asString("videoPoster") || undefined,
     logo: asString("logo") || undefined,
   };
 }

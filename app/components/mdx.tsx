@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { AnchorHTMLAttributes, ImgHTMLAttributes } from "react";
 import { slugifyHeading } from "@/lib/projects";
+import { Clip } from "./Clip";
 
 type HeadingProps = { children?: React.ReactNode };
 
@@ -118,4 +119,5 @@ export const mdxComponents = {
   a: A,
   img: Img,
   Callout,
+  Clip,
 };

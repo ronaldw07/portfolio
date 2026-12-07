@@ -2,12 +2,18 @@
 title: Chora
 tagline: A volume mixer, calendar, timer, and music player that live in your Mac's notch.
 blurb: A free macOS app that turns the notch into a per-app volume mixer, an editable calendar, a timer, and a music player.
+outcome: "Volume, calendar and music one hover away, not scattered across apps"
+quote: "The notch, and especially the calendar, has been very useful."
+quoteBy: "Jayden, Chora tester"
 role: "Lead: product design and engineering"
 context: Free macOS app, built on the open-source boring.notch
 timeline: "Sep 2026 – present"
 status: Shipping
 stack: ["Swift", "SwiftUI", "AppKit", "MediaPlayer", "Google Calendar"]
 logo: /media/chora/logo.png
+video: /media/chora/clips/chora-tour.mp4
+videoPoster: /media/chora/clips/chora-tour.jpg
+coverAlt: "Recorded from the working replica on this site: the notch opens, then lyrics, shelf, clipboard, timer and calendar."
 links:
   - { label: "Website", href: "https://getchora.vercel.app/" }
   - { label: "Source", href: "https://github.com/ronaldw07/boring.notch" }
@@ -15,11 +21,11 @@ links:
 metrics:
   - { value: "33", label: "versions shipped since September 2026" }
   - { value: "23", label: "signed releases delivered by in-app auto-update" }
-  - { value: "50+", label: "testers whose feedback shaped the roadmap" }
+  - { value: "100+", label: "users whose feedback shaped the roadmap" }
 order: 1
 ---
 
-## Summary
+## At a glance
 
 Chora puts the small things you reach for all day into the space at the top of
 your Mac: a master volume slider and one for each app, your day as a calendar
@@ -32,7 +38,20 @@ themselves.
 
 ![The notch expanded: a master volume slider and a separate slider for each app](/media/chora/volume.png)
 
-## The problem
+## Constraints I designed around
+
+- **A team of one.** I design it, build it in Swift, and run every release, so
+  each feature has to earn its place against everything else I could ship.
+- **A strip, not a window.** The open notch is 640 by 190 points. Anything that
+  needs a full window doesn't belong in it.
+- **No sign-in walls.** Google shows an "unverified app" warning and caps
+  unverified apps at 100 people, so the calendar can't depend on Google sign-in.
+- **No paid services.** Apple's weather needs a paid developer account, so
+  weather comes from a free API that needs no key.
+- **An app nobody quits.** Chora runs for days, so updates can't wait for a
+  restart to reach people.
+
+## Everyday controls were scattered across apps
 
 The notch is the most visible space on a MacBook, and most apps ignore it.
 Meanwhile the controls I use constantly are scattered. Turning down one app
@@ -40,13 +59,13 @@ means turning down everything. Checking my next event means opening a
 calendar. A timer means another app. Each one is small, but together they
 break focus dozens of times a day.
 
-## Who it's for
+## Built for people who live on a notched MacBook
 
 People who live on a MacBook with a notch and want small, frequent actions one
 glance away: students, designers, and developers who juggle music, calls,
 meetings, and focus sessions at once.
 
-## What's already out there
+## Where existing notch apps stop
 
 - **Notch utilities like NotchNook**: cover media controls and shortcuts, but
   not per-app volume or a calendar you can edit.
@@ -55,7 +74,18 @@ meetings, and focus sessions at once.
 
 Chora's bet: the notch should be a place to do things, not just look at them.
 
-## Design principles
+## Where I started
+
+Chora began in September 2026 as my fork of boring.notch. Out of the box it
+showed a music player beside a week strip with a read-only list of the day's
+events, and its music visualizer moved to random values. My first change was
+making those bars follow the audio actually playing. Everything after that,
+from the per-app mixer to the calendar you can drag, grew from using it every
+day and noticing what I still had to leave the notch for.
+
+![The notch as boring.notch shipped it: a player beside a week strip that can only show events](/media/chora/start-boring-notch.png)
+
+## Four rules for what earns a spot in the notch
 
 Four design principles decide what gets built and what gets cut:
 
@@ -69,7 +99,7 @@ Four design principles decide what gets built and what gets cut:
 - **Stay out of the way.** It should be reliable enough to forget about, and
   updates should install without you thinking about them.
 
-## Design decisions
+## Decisions and the tradeoffs behind them
 
 ### Two shapes for the same day
 
@@ -177,7 +207,7 @@ Google catches up in the background, and anything it refuses goes back with a
 note. A deleted task stays only hidden until Undo is no longer offered, so it
 can come back without being recreated.
 
-## Explorations
+## Options I weighed, and what I dropped
 
 Wireframes of the options I weighed for real decisions, each showing what I
 picked and why. Labels mark what shipped and what was dropped.
@@ -210,7 +240,7 @@ and what you can grab are in the same place.
 
 ![Four frames: press on an empty spot, drag to draw the event, name it in a small box, and it's saved with Undo](/media/chora/frame-drag.png)
 
-## Heuristic review
+## Auditing the calendar against Nielsen's heuristics
 
 I went through the calendar tab against Nielsen's usability heuristics, using
 the real app. Two problems are still open, two are fixed, and several were
@@ -248,7 +278,7 @@ already covered.
   why in plain words: "This calendar may be read-only."
 
 <Callout label="Next">
-Watching people use it, not just hearing back. More than 50 testers have sent
+Watching people use it, not just hearing back. More than 100 people have sent
 feedback; next is sitting with five of them while they create, edit, and delete
 events, to see where they get stuck.
 </Callout>
@@ -259,6 +289,8 @@ events, to see where they get stuck.
 
 A master slider plus a slider for each app. Turn Discord down without touching
 Spotify.
+
+<Clip src="/media/chora/clips/chora-volume.mp4" poster="/media/chora/clips/chora-volume.jpg" caption="Turning Spotify down and Discord up without touching the master volume. Recorded from the replica on this site." />
 
 ### A calendar you can edit
 
@@ -274,6 +306,8 @@ link, and see and edit your Google Tasks on every day.
 
 ![Your day as a timeline in the notch, with events you can drag to move or resize](/media/chora/calendar.png)
 
+<Clip src="/media/chora/clips/chora-calendar.mp4" poster="/media/chora/clips/chora-calendar.jpg" caption="Dragging events to new times; they snap to 15 minutes. Recorded from the replica on this site." />
+
 ### Timers that keep up
 
 Lengths down to the second, a row of recent timers, a smooth progress ring,
@@ -287,12 +321,16 @@ progress counting live under the total.
 
 ![The timer tab](/media/chora/timer.png)
 
+<Clip src="/media/chora/clips/chora-timer.mp4" poster="/media/chora/clips/chora-timer.jpg" caption="Starting and pausing the timer. Recorded from the replica on this site." />
+
 ### Music that shares the space
 
 Album art, a live visualizer, and synced lyrics, now on by default. When a
 timer is running, it sits next to the music instead of replacing it.
 
 ![The music tab with album art and a live visualizer](/media/chora/music.png)
+
+<Clip src="/media/chora/clips/chora-music.mp4" poster="/media/chora/clips/chora-music.jpg" caption="Playing music, then swapping the volume mixer for synced lyrics in the same slot. Recorded from the replica on this site." />
 
 ### Quick to move around
 
@@ -303,7 +341,21 @@ anything you copied. In a full-screen game the notch kept opening whenever the
 pointer reached the top, so 0.11.3 lets you pick which full-screen apps keep it
 shut, with a menu bar switch to turn that on or off mid-game.
 
-## Getting it to people
+<Clip src="/media/chora/clips/chora-shelf.mp4" poster="/media/chora/clips/chora-shelf.jpg" caption="Selecting and removing shelf files, then copying, deleting and undoing in clipboard history. Recorded from the replica on this site." />
+
+### Usable with VoiceOver and Reduce motion
+
+The notch is almost all icons, and VoiceOver read most of them as just
+"button". In 0.11.4 every control says what it does, and toggles like shuffle
+say whether they're on. The volume sliders were custom drawings VoiceOver
+couldn't see, so they now act as real sliders: "Spotify volume, 80%", adjusted
+with the usual swipes or arrow keys. Clipboard rows hide their trash button
+until hover, so copy and delete became VoiceOver actions on the row itself.
+With Reduce motion on, the notch fades into place instead of springing, and
+nothing bounces. I checked each label by reading back what the Mac's
+accessibility tree reports for the open notch.
+
+## Cutting first install from a Terminal command to two clicks
 
 Chora is a free download as a .dmg for Apple silicon Macs on macOS 14 or later.
 macOS blocks apps it hasn't verified, and the first install used to need a
@@ -313,11 +365,14 @@ under the download button so nobody gets stuck. After that, signed updates
 install on their own. There's a Discord for setups and early versions, and a feedback form for
 bugs and requests.
 
-## Listening to users
+## Testers stopped switching apps to check their day
 
-More than 50 people have tried Chora and told me what worked and what didn't,
-through conversations, the feedback form and the Discord. Their requests set the
-roadmap.
+More than 100 people have used Chora and told me what worked and what didn't,
+through conversations, the feedback form and the Discord. The most common
+thing they said: they stopped switching to Calendar to see what was next,
+because their day was one hover away at the top of the screen. The second:
+seeing the song and its lyrics without opening Spotify was the part they
+enjoyed most. Their requests set the roadmap.
 
 > "The notch, and especially the calendar, has been very useful." — Jayden, Chora tester
 
@@ -326,7 +381,7 @@ straight onto it. The feedback form asks for what I need to act on a report:
 steps to reproduce, the app and macOS version, and what you expected. I use
 Chora every day, and the first things I built were the ones I kept missing.
 
-## How I work
+## Shipping small, signed releases as a team of one
 
 I run Chora like a small product team of one. Every change starts as a written
 plan, gets tried on my own Mac, and ships only after it works. Releases are
