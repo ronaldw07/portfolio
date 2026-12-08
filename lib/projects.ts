@@ -14,6 +14,12 @@ export type ProjectMetric = {
   label: string;
 };
 
+export type ProjectSummary = {
+  problem: string;
+  did: string;
+  result: string;
+};
+
 export type ProjectMeta = {
   slug: string;
   title: string;
@@ -25,6 +31,8 @@ export type ProjectMeta = {
   /** A real user's words, shown on the featured card. */
   quote?: string;
   quoteBy?: string;
+  /** The 60-second read shown at the top of the case study. */
+  summary?: ProjectSummary;
   role: string;
   context: string;
   timeline: string;
@@ -85,6 +93,13 @@ function extractHeadings(body: string): Heading[] {
   return headings;
 }
 
+function toSummary(value: unknown): ProjectSummary | undefined {
+  if (typeof value !== "object" || value === null) return undefined;
+  const { problem, did, result } = value as Record<string, unknown>;
+  if (typeof problem !== "string" || typeof did !== "string" || typeof result !== "string") return undefined;
+  return { problem, did, result };
+}
+
 function toMeta(slug: string, data: Record<string, unknown>): ProjectMeta {
   const asString = (key: string, fallback = "") =>
     typeof data[key] === "string" ? (data[key] as string) : fallback;
@@ -99,6 +114,7 @@ function toMeta(slug: string, data: Record<string, unknown>): ProjectMeta {
     outcome: asString("outcome") || undefined,
     quote: asString("quote") || undefined,
     quoteBy: asString("quoteBy") || undefined,
+    summary: toSummary(data.summary),
     role: asString("role"),
     context: asString("context"),
     timeline: asString("timeline"),

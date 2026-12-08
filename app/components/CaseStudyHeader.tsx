@@ -4,6 +4,12 @@ import { Clip } from "./Clip";
 import { ProjectLogo } from "./ProjectLogo";
 import { Reveal } from "./Reveal";
 
+const SUMMARY_PARTS = [
+  { key: "problem", label: "The problem" },
+  { key: "did", label: "What I did" },
+  { key: "result", label: "What happened" },
+] as const;
+
 export function CaseStudyHeader({ project }: { project: Project }) {
   const facts: Array<{ label: string; value: string }> = [
     project.role && { label: "Role", value: project.role },
@@ -53,6 +59,29 @@ export function CaseStudyHeader({ project }: { project: Project }) {
               className="object-cover"
             />
           </div>
+        </Reveal>
+      )}
+
+      {project.summary && (
+        <Reveal delay={50}>
+          <section
+            aria-label="Summary"
+            className="mt-10 rounded-2xl border border-line bg-paper p-6 sm:p-8"
+          >
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+              The 60-second version
+            </p>
+            <dl className="mt-5 grid gap-5 sm:grid-cols-3 sm:gap-8">
+              {SUMMARY_PARTS.map(({ key, label }) => (
+                <div key={key}>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-accent">{label}</dt>
+                  <dd className="mt-1.5 text-[14px] leading-relaxed text-foreground">
+                    {project.summary?.[key]}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
         </Reveal>
       )}
 
