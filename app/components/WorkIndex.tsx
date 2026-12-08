@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
 import { ChoraDemo } from "./ChoraDemo";
@@ -120,6 +121,16 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
                     <span className="font-serif text-xl text-accent">{project.metrics[0].value}</span>
                     {project.metrics[0].label}
                   </p>
+                )}
+              </div>
+
+              <div
+                aria-hidden={!project.cover}
+                className="relative hidden aspect-[4/3] w-44 shrink-0 self-center overflow-hidden rounded-xl border border-line bg-paper lg:block"
+                style={project.cover ? undefined : { visibility: "hidden" }}
+              >
+                {project.cover && (
+                  <Image src={project.cover} alt="" fill sizes="176px" className="object-cover object-top" />
                 )}
               </div>
 
