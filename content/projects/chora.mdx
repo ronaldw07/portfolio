@@ -8,7 +8,7 @@ quoteBy: "Jayden, Chora tester"
 summary:
   problem: "Volume, calendar, timers and music live in separate apps, so checking any one of them pulls you out of what you're doing."
   did: "Designed and built a free Mac notch app end to end: per-app volume, an editable calendar, timers, and music with lyrics. Audited the calendar against Nielsen's heuristics and added VoiceOver and Reduce motion support."
-  result: "100+ people use it. Testers said they stopped switching apps to check their day. 34 versions shipped since September, each delivered by auto-update."
+  result: "100+ people use it. Testers said they stopped switching apps to check their day. 35 versions shipped since September, each delivered by auto-update."
 role: "Lead: product design and engineering"
 context: Free macOS app, built on the open-source boring.notch
 timeline: "Sep 2026 – present"
@@ -29,402 +29,133 @@ metrics:
 order: 1
 ---
 
-## At a glance
+## A notch that could only show your day
 
-Chora puts the small things you reach for all day into the space at the top of
-your Mac: a master volume slider and one for each app, your day as a calendar
-you can edit, a timer, and your music with album art, a live visualizer, and
-synced lyrics. I lead it end to end: I decide what belongs in the notch, design
-each tab, build it in Swift, and run the releases. It started from the
-open-source boring.notch and has become its own product, with its own name,
-website, roadmap, and update channel. It's free, and updates install
-themselves.
-
-![The notch expanded: a master volume slider and a separate slider for each app](/media/chora/volume.png)
-
-## Constraints I designed around
-
-- **A team of one.** I design it, build it in Swift, and run every release, so
-  each feature has to earn its place against everything else I could ship.
-- **A strip, not a window.** The open notch is 640 by 190 points. Anything that
-  needs a full window doesn't belong in it.
-- **No sign-in walls.** Google shows an "unverified app" warning and caps
-  unverified apps at 100 people, so the calendar can't depend on Google sign-in.
-- **No paid services.** Apple's weather needs a paid developer account, so
-  weather comes from a free API that needs no key.
-- **An app nobody quits.** Chora runs for days, so updates can't wait for a
-  restart to reach people.
-
-## Everyday controls were scattered across apps
-
-The notch is the most visible space on a MacBook, and most apps ignore it.
-Meanwhile the controls I use constantly are scattered. Turning down one app
-means turning down everything. Checking my next event means opening a
-calendar. A timer means another app. Each one is small, but together they
-break focus dozens of times a day.
-
-## Built for people who live on a notched MacBook
-
-People who live on a MacBook with a notch and want small, frequent actions one
-glance away: students, designers, and developers who juggle music, calls,
-meetings, and focus sessions at once.
-
-## Where existing notch apps stop
-
-- **Notch utilities like NotchNook**: cover media controls and shortcuts, but
-  not per-app volume or a calendar you can edit.
-- **macOS itself**: Control Center has one volume slider for the whole system,
-  and no timeline you can drag around.
-
-Chora's bet: the notch should be a place to do things, not just look at them.
-
-## Where I started
-
-Chora began in September 2026 as my fork of boring.notch. Out of the box it
-showed a music player beside a week strip with a read-only list of the day's
-events, and its music visualizer moved to random values. My first change was
-making those bars follow the audio actually playing. Everything after that,
-from the per-app mixer to the calendar you can drag, grew from using it every
-day and noticing what I still had to leave the notch for.
+Chora puts the things you reach for all day into the top of your Mac: volume for
+each app, a calendar you can edit, timers, and music with synced lyrics. I lead
+it end to end: I decide what belongs in the notch, design each tab, build it in
+Swift, and run the releases. It began in September 2026 as my fork of the
+open-source boring.notch, which showed a music player beside a read-only list of
+the day's events.
 
 ![The notch as boring.notch shipped it: a player beside a week strip that can only show events](/media/chora/start-boring-notch.png)
 
-## Four rules for what earns a spot in the notch
+- **A strip, not a window.** The open notch is 640 by 190 points.
+- **A team of one.** Each feature has to earn its place against everything else.
+- **No sign-in walls.** Google warns about unverified apps and caps them at 100
+  people, so the calendar can't depend on Google sign-in.
 
-Four design principles decide what gets built and what gets cut:
+## Everyday controls were scattered across apps
 
-- **One glance, one action.** Everything fits in a short, wide space, so each
-  tab does one thing and does it fast. If it needs a full window, it doesn't
-  belong in the notch.
-- **Control what you'd otherwise open an app for.** Per-app volume, dragging an
-  event, undoing a reset timer.
-- **Sharing space gracefully.** Music and a running timer sit in the notch
-  together instead of fighting for it.
-- **Stay out of the way.** It should be reliable enough to forget about, and
-  updates should install without you thinking about them.
+Turning down one app meant turning down everything. Checking the next event
+meant opening a calendar. A timer meant another app. Each interruption is small,
+but together they break focus dozens of times a day, for students, designers and
+developers who juggle music, calls and meetings on a notched MacBook.
 
-## Decisions and the tradeoffs behind them
+Notch utilities like NotchNook cover media and shortcuts, and macOS has one
+volume slider for the whole system. Chora's bet: the notch should be a place to
+do things, not just look at them. The rule for every tab is one glance, one
+action.
 
-### Two shapes for the same day
+## Three decisions behind the calendar
 
-The notch is wide and short, so the calendar started as a horizontal timeline:
-the whole day at a glance. But people read their day top to bottom, the way
-phone and Google calendars show it, and a wide strip makes long days and
-overlapping events hard to scan. Rather than pick one, the latest release adds
-a top-to-bottom view behind a single button. Overlapping events sit side by
-side, and pulling an event's bottom edge changes when it ends.
+### 1. A wide timeline or a top-to-bottom day
 
-### Borrowing habits people already have
-
-Most people who'd use a calendar in the notch already use Google Calendar, so
-where Chora could either invent its own way or match Google's, it matches.
-Events resize from the bottom edge only, as Google's do. The Today button is outlined, the views are Day, 4 Days, Week and
-Month, and the keyboard shortcuts are Google's: T for today, J and K to move,
-D, W and M for the views, C for a new event and / to search. Someone switching
-over doesn't have to learn anything new.
-
-### Calendars without another sign-in
-
-The obvious move was a "Connect Google Calendar" button that loads events
-straight from Google. I didn't build it. Anyone who already has Google on their
-Mac would see every event twice, and every new user would hit Google's
-"unverified app" warning and its 100-person cap just to see their own day.
-Instead, events come from the accounts already on the Mac, so Google, iCloud
-and Outlook all work with no sign-in at all, and an Add account button opens
-the Mac's own setup screen. Signing in with Google is a single optional button
-for the extras macOS can't do: answering invites, Meet links, event colors and
-Google Tasks.
-
-That choice had a cost I found by using it: the Mac pulls from Google only
-every few minutes, and when Google quietly signed my Mac out, every move I made
-in Chora snapped back with no explanation. So 0.11 does two things. Chora now
-notices when a move gets thrown away and says how to fix it, which helps every
-account, not just Google. And people who sign in with Google get live reads
-layered on top of the Mac's events instead of replacing them: changes from a
-phone show within seconds, a drag reaches Google in about a second, and each
-calendar keeps its Google color, with no duplicate events. Without signing in,
-nothing changes. Using it for a day showed a drag could still flicker back while
-the save went through, so 0.11.1 shows the drop at once and keeps it there, and
-retries when Google says requests came too fast instead of dropping the move.
-Side by side with Google Calendar, the rest still lagged: new events vanished for
-a moment, deletes took a while to reach Google, colors were a faint tint, and
-switching views paused. 0.11.2 sends new events and deletes straight to Google
-with Undo, uses the exact colors Google Calendar shows, and keeps a month loaded
-so views switch instantly. A "Couldn't save the move" error that Google Calendar
-never shows came from dragging holidays and class schedules that can't be
-edited, so 0.11.3 does what Google does: those events stay put and still open
-on click.
-
-### Task times Google won't store
-
-People asked to see their tasks at a time in the day, the way Google Calendar
-shows them. Google's task service only shares a task's day with other apps, so
-there was no time to import. Rather than leave tasks in a strip above the day,
-Chora lets you give a task a time and keeps that time on the Mac. The tradeoff
-is spelled out on the Add time button: Google Calendar won't see the time, but
-the day in the notch finally shows everything you need to do and when.
-
-### Weather without an account or a battery cost
-
-Knowing it'll rain at 4 changes how you plan the day, so the calendar shows the
-weather beside the date. Apple's own weather service needs a paid developer
-account, so Chora uses Open-Meteo, which is free and needs no key. To keep it
-light on battery and private, it asks macOS for a rough location (about a
-kilometer), refreshes at most every 30 minutes, and only while the Calendar tab
-is open. It is never polled in the background.
-
-### Letting people choose the size
-
-A top-to-bottom day needs height the notch doesn't have. Instead of a fixed
-"big" size, you drag the notch's bottom edge to the height you want. The expand
-button then becomes a shrink button, and expanding again returns to the size
-you last chose, so the notch remembers your preference instead of making you
-redo it.
-
-### Typing instead of a form
-
-A new-event form needs a title field, a date picker, start and end times, and a
-calendar menu, which is a full window's worth of controls in a space the height
-of a few lines. So adding an event is one text box: type "Lunch with Sam 1pm"
-or "Gym tomorrow 6-7pm". The risk with plain language is guessing wrong, so a
-line under the box shows exactly what will be created (title, day, times,
-calendar) before you press Return, and Undo takes it back. A time with no day
-goes on the day you're looking at, because that's the day you're thinking
-about.
-
-Typing is fast when you know the time; dragging is faster when you're looking
-at a gap. So pressing on an empty part of the day and dragging draws the event
-right where it goes, and a small box asks only for what the drag can't tell
-you: a title, which calendar, a place, a note.
-
-### Undo instead of dialogs
-
-Dragging or deleting an event in a space this small invites mistakes, but a
-confirmation dialog on every move would slow down every change to guard
-against a rare one. So moves and resizes happen straight away, delete only
-asks for a second tap on the same button, and every change can be undone, one
-step at a time. In 0.9.4 that rule reached Google too: saving an edit closes the
-box the moment you click, and changes sent to Google (a color, an invite answer,
-a task ticked off or deleted) sit behind the same Undo. The tradeoff was waiting
-on the network versus feeling instant, so the screen shows the change at once,
-Google catches up in the background, and anything it refuses goes back with a
-note. A deleted task stays only hidden until Undo is no longer offered, so it
-can come back without being recreated.
-
-## Options I weighed, and what I dropped
-
-Wireframes of the options I weighed for real decisions, each showing what I
-picked and why. Labels mark what shipped and what was dropped.
-
-### Return after Backspace
-
-Backspace on an open event asks "Delete this event?". The question was what
-Return should do next. Return deletes: Backspace then Return reads as one
-deliberate gesture, Escape is the way out, and Undo catches the slip.
-
-![Two frames: Return confirms the delete (chosen) or Return cancels it](/media/chora/frame-enter.png)
-
-### Getting past macOS on first install
-
-![Two frames: pasting a Terminal command (dropped) or clicking Open Anyway in System Settings (shipped)](/media/chora/frame-install.png)
-
-### Where the resize grabber lives
-
-The first version of the grabber pill moved it with an offset, which shifts only
-what's drawn. The shipped version puts it in the real layout, so what you see
-and what you can grab are in the same place.
-
-![Two frames: an offset that moved only the drawing, and the pill placed in the real layout](/media/chora/frame-grabber.png)
-
-### Two shapes for the day
+The notch is wide and short, so the calendar started as a horizontal timeline.
+But people read their day top to bottom, and a wide strip makes long days and
+overlapping events hard to scan. Rather than pick one, a single button switches
+between them, and you drag the notch's bottom edge to the height you want.
 
 ![The wide timeline and the top-to-bottom day, side by side](/media/chora/frame-day.png)
 
-### Drag to create, step by step
+### 2. The Mac's accounts before Google sign-in
 
-![Four frames: press on an empty spot, drag to draw the event, name it in a small box, and it's saved with Undo](/media/chora/frame-drag.png)
+A "Connect Google Calendar" button was the obvious move. It would have shown
+events twice for anyone with Google already on their Mac, and put the
+"unverified app" warning in front of every new user. So events come from the
+accounts already on the Mac, and Google sign-in is optional.
 
-## Auditing the calendar against Nielsen's heuristics
+The cost showed up in use: the Mac syncs Google only every few minutes, and a
+silent sign-out made moved events snap back with no explanation. Chora now says
+how to fix that, and signing in adds live updates on top without duplicates.
 
-I went through the calendar tab against Nielsen's usability heuristics, using
-the real app. Two problems are still open, two are fixed, and several were
-already covered.
+### 3. Undo instead of confirmation dialogs
 
-### Still open
+Dragging in a space this small invites mistakes, but a dialog on every move
+slows every change to guard against a rare one. Moves happen right away and can
+be undone. Delete asks once: Backspace then Return reads as one deliberate
+gesture, and Undo catches the slip.
 
-- **The Undo message hides behind the details box.** When an event's details
-  are open, their dark backdrop sits over the Undo message, so the first click
-  on Undo just closes the box. Undo replaced confirmation dialogs, so the
-  safety net has to be reachable. *(User control and freedom.)*
-- **The tab shortcuts are invisible.** Pressing 1 to 5 (or ⌥1 to ⌥5) switches
-  tabs, but the numbers aren't shown anywhere in the app, so only people who
-  read the release notes find them.
-  Showing each tab's number when you hover over it would fix it.
-  *(Recognition rather than recall; flexibility and efficiency.)*
+![Two frames: Return confirms the delete (chosen) or Return cancels it](/media/chora/frame-enter.png)
 
-### Fixed
+### Checking it against Nielsen's heuristics
 
-- **The notch closed too early.** It closed too soon after the pointer left it.
-  It now waits 2 seconds, or closes right away once the pointer is more than
-  70 points away. *(User control and
-  freedom.)*
-- **The resize arrows flickered**, so it was hard to tell whether a drag would
-  resize. They now stay steady.
-  *(Visibility of system status.)*
+I audited the calendar tab in the real app.
 
-### Already covered
-
-- **Error prevention:** deleting asks for a second press, and changing a
-  repeating event asks whether you mean this one or the whole series.
-- **User control:** every change can be undone, and Escape cancels whatever
-  you're in the middle of.
-- **Helping people recover from errors:** when a save or delete fails, it says
-  why in plain words: "This calendar may be read-only."
-
-<Callout label="Next">
-Watching people use it, not just hearing back. More than 100 people have sent
-feedback; next is sitting with five of them while they create, edit, and delete
-events, to see where they get stuck.
-</Callout>
-
-## How the calendar grew, one step at a time
-
-The calendar did not start as an editor. It started as a question I kept
-asking myself: what is next, without leaving what I'm doing?
-
-- **Oct 6: a read-only day.** The first Calendar tab was a wide timeline of
-  today. It could only show events, which already beat opening Calendar.
-- **Oct 15: edit from the notch.** I kept leaving to fix a time or a title, so
-  events got a details box you could edit.
-- **Nov 11: undo.** Once changes were this easy, mistakes were too. I added undo
-  instead of "are you sure?" boxes, and resize arrows at the ends of events.
-- **Nov 12: top to bottom.** A wide timeline suits a glance, but not the way
-  most people read a phone calendar, so the day can also run down the notch.
-- **Nov 16: say it or draw it.** Dragging on an empty spot creates an event,
-  and typing "Lunch with Sam 1pm" does too, plus a Join button for video calls.
-
-![The day as a wide timeline from the Nov 11 build, before the top-to-bottom view and drag-to-create](/media/chora/calendar.png)
-
-Each step came from a moment I had to leave the notch. That is how I decided
-what to build next, and it is why Google sync, repeating events and
-accessibility came later: they were the next things in the way.
+- **Fixed:** the notch closed too soon after the pointer left, and the resize
+  arrows flickered.
+- **Still open:** the details box covers the Undo message, and the 1 to 5 tab
+  shortcuts aren't shown anywhere.
 
 ## What shipped
 
-### Volume, per app
-
-A master slider plus a slider for each app. Turn Discord down without touching
-Spotify.
-
-<Clip src="/media/chora/clips/chora-volume.mp4" poster="/media/chora/clips/chora-volume.jpg" caption="Turning Spotify down and Discord up without touching the master volume. Recorded from the replica on this site." />
-
 ### A calendar you can edit
 
-One day, 4 days, a week or a month, with the weather for each day. The day
-runs as one wide timeline or top to bottom like a phone calendar. Drag events
-to move them (across days in the week), pull the bottom edge to change the
-end, click for details and a one-click Join for video calls, drag on an empty
-spot or type a sentence to add an event, make it repeat on any schedule or
-remind you, copy and paste, duplicate, edit or delete it, move it to another
-calendar or recolor it, and undo any change (⌘Z too). A heads-up beside the closed notch says when an event starts in five
-minutes. Search a year of events, answer Google invites, add guests and a Meet
-link, and see and edit your Google Tasks on every day.
+Day to month views with weather. Drag events to move or resize them, and add one
+by drawing it or typing "Lunch with Sam 1pm".
 
-![Your day as a timeline in the notch, with events you can drag to move or resize](/media/chora/calendar.png)
+![Four frames: press on an empty spot, drag to draw the event, name it in a small box, and it's saved with Undo](/media/chora/frame-drag.png)
 
 <Clip src="/media/chora/clips/chora-calendar.mp4" poster="/media/chora/clips/chora-calendar.jpg" caption="Dragging events to new times; they snap to 15 minutes. Recorded from the replica on this site." />
 
-### Timers that keep up
+The first resize grabber moved only the drawing, not the part you could grab.
+The shipped one sits in the real layout.
 
-Lengths down to the second, a row of recent timers, a smooth progress ring,
-and undo when you cancel by accident. In 0.10.0 the timer stopped being one at
-a time: people run a few things at once, like the oven and a meeting, and a
-single timer made them pick. The tab has no room for several rings, so one
-ring shows the timer you're looking at while a narrow list beside it shows
-every timer's time left, and the closed notch shows only the one ending
-soonest, with "+1" for the rest. The stopwatch got laps, with the lap in
-progress counting live under the total.
+![Two frames: an offset that moved only the drawing, and the pill placed in the real layout](/media/chora/frame-grabber.png)
 
-![The timer tab](/media/chora/timer.png)
+### Volume, per app
+
+Turn Discord down without touching Spotify.
+
+<Clip src="/media/chora/clips/chora-volume.mp4" poster="/media/chora/clips/chora-volume.jpg" caption="Turning Spotify down and Discord up without touching the master volume. Recorded from the replica on this site." />
+
+### Timers and music that share the space
+
+Several timers at once, and a running timer sits beside the music instead of
+replacing it.
 
 <Clip src="/media/chora/clips/chora-timer.mp4" poster="/media/chora/clips/chora-timer.jpg" caption="Starting and pausing the timer. Recorded from the replica on this site." />
 
-### Music that shares the space
-
-Album art, a live visualizer, and synced lyrics, now on by default. When a
-timer is running, it sits next to the music instead of replacing it.
-
-![The music tab with album art and a live visualizer](/media/chora/music.png)
-
 <Clip src="/media/chora/clips/chora-music.mp4" poster="/media/chora/clips/chora-music.jpg" caption="Playing music, then swapping the volume mixer for synced lyrics in the same slot. Recorded from the replica on this site." />
 
-### Quick to move around
+### Shelf, clipboard and accessibility
 
-Hover the notch and press 1 to 5 to switch tabs (or ⌥1 to ⌥5 from anywhere
-while it's open), and the calendar has Google Calendar's own shortcuts. A
-shelf holds files you drop on the notch, and clipboard history gets back
-anything you copied. In a full-screen game the notch kept opening whenever the
-pointer reached the top, so 0.11.3 lets you pick which full-screen apps keep it
-shut, with a menu bar switch to turn that on or off mid-game.
+Drop files on the notch or get back anything you copied. Every control is
+labeled for VoiceOver, and Reduce motion swaps the spring for a fade.
 
 <Clip src="/media/chora/clips/chora-shelf.mp4" poster="/media/chora/clips/chora-shelf.jpg" caption="Selecting and removing shelf files, then copying, deleting and undoing in clipboard history. Recorded from the replica on this site." />
 
-### Usable with VoiceOver and Reduce motion
+### An install without Terminal
 
-The notch is almost all icons, and VoiceOver read most of them as just
-"button". In 0.11.4 every control says what it does, and toggles like shuffle
-say whether they're on. The volume sliders were custom drawings VoiceOver
-couldn't see, so they now act as real sliders: "Spotify volume, 80%", adjusted
-with the usual swipes or arrow keys. Clipboard rows hide their trash button
-until hover, so copy and delete became VoiceOver actions on the row itself.
-With Reduce motion on, the notch fades into place instead of springing, and
-nothing bounces. I checked each label by reading back what the Mac's
-accessibility tree reports for the open notch.
+The first install used to need a Terminal command, which looked suspicious to
+the people I most wanted to try it. Now it's two clicks in System Settings, and
+signed updates install on their own.
 
-## Cutting first install from a Terminal command to two clicks
-
-Chora is a free download as a .dmg for Apple silicon Macs on macOS 14 or later.
-macOS blocks apps it hasn't verified, and the first install used to need a
-Terminal command, which looked suspicious to the people I most wanted to try it.
-Now it's two clicks in System Settings ("Open Anyway"), with the steps right
-under the download button so nobody gets stuck. After that, signed updates
-install on their own. There's a Discord for setups and early versions, and a feedback form for
-bugs and requests.
+![Two frames: pasting a Terminal command (dropped) or clicking Open Anyway in System Settings (shipped)](/media/chora/frame-install.png)
 
 ## Testers stopped switching apps to check their day
 
 More than 100 people have used Chora and told me what worked and what didn't,
-through conversations, the feedback form and the Discord. The most common
-thing they said: they stopped switching to Calendar to see what was next,
-because their day was one hover away at the top of the screen. The second:
-seeing the song and its lyrics without opening Spotify was the part they
-enjoyed most.
-
-What they liked came back to one interaction: a flick of the mouse to the top
-of the screen. That one gesture shows their day at a glance, the lyrics, the
-volume of each app, and even a camera mirror to check themselves before a
-call, all without opening an app. That's the rule the notch is built on, one
-glance and one action, confirmed by the people using it. Their requests set
-the roadmap.
+through conversations, a feedback form and Discord. The most common comment:
+they stopped switching to Calendar to see what was next. The second: seeing the
+song and its lyrics without opening Spotify. Their requests set the roadmap.
 
 > "The notch, and especially the calendar, has been very useful." — Jayden, Chora tester
 
-The site has a public "Coming soon" list, and a "Your idea" box sends requests
-straight onto it. The feedback form asks for what I need to act on a report:
-steps to reproduce, the app and macOS version, and what you expected. I use
-Chora every day, and the first things I built were the ones I kept missing.
-
-## Shipping small, signed releases as a team of one
-
-I run Chora like a small product team of one. Every change starts as a written
-plan, gets tried on my own Mac, and ships only after it works. Releases are
-small and frequent: 35 versions since September 2026, each with a
-plain-language changelog entry that becomes the in-app update note, the GitHub
-release, and the website's "What's new" at once. One release script builds,
-signs, and publishes each version, so shipping a fix takes minutes. Chora runs
-for days without quitting, so instead of waiting for a quit, the updater
-installs a new version as soon as it downloads: a fix reaches everyone within
-the hour.
+<Callout label="Next">
+Watching people use it, not just hearing back: sitting with five of them while
+they create, edit, and delete events, to see where they get stuck.
+</Callout>
 
 Built on boring.notch, an open-source project by TheBoredTeam (GPL-3.0), which
 Chora credits and links to.
