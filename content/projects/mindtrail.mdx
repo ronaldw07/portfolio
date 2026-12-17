@@ -24,175 +24,85 @@ metrics:
 order: 2
 ---
 
-## At a glance
+## A big goal, drawn as a map
 
 Mindtrail turns a big goal, like landing a design internship, into a map you
-can see. Each goal is a journey. Each journey is a few colored paths, and each
-path is a line of stops that ends at what you're aiming for. Beside the map, an
-assistant helps you plan: it asks what you actually want, gives advice based on
-what it knows about you, and changes the map as you talk, so you watch the plan
-take shape. A Today view pulls the next steps, classes, and recruiting emails
-into one clear day. It runs locally in the browser, with no account to create.
+can see. Each goal is a journey of colored paths, and each path is a line of
+stops ending at what you're aiming for. Beside the map, an assistant asks what
+you want, gives advice, and changes the map as you talk. A Today view pulls
+next steps, classes, and recruiting emails into one day. I designed and built
+it alone, and it runs locally with no account.
 
 ## A to-do list hides the shape of a big goal
 
-Big goals are vague and long, and a to-do list hides their shape. A list can't
-show that "apply to 10 companies" depends on "tailor my resume," or how far
-along the whole thing is. Chat assistants give good advice, but it scrolls away
-as text, and the plan itself lives nowhere. My own week was split the same way:
+A list can't show that "apply to 10 companies" depends on "tailor my resume,"
+or how far along the whole thing is. Chat assistants give good advice, but it
+scrolls away and the plan lives nowhere. My own week was split the same way:
 assignments in Canvas, recruiting emails in Gmail, events in Calendar, goals in
-my head. I could never see the whole plan, or what to do next.
+my head.
 
-## For people chasing a months-long goal alongside school
-
-Students and early-career people working toward a goal that takes months,
-like a job search, a portfolio, or getting fit, while school and everything
-else keeps going. They need a plan they can see at a glance, advice they can
-trust, and an answer to what to do today.
-
-## Lists, Notion and chat each miss half the job
-
-- **Todoist and Apple Reminders**: fast capture and good check-off, but they
-  show a flat list. Nothing shows the route to a goal or how far along you are.
-- **Notion**: flexible enough to build a roadmap, which means you build it,
-  then keep it up to date yourself.
-- **ChatGPT and other chat assistants**: helpful in the moment, but the advice
-  stays in the conversation. They can't see your plan, can't change it, and lose
-  the thread between conversations.
+- **Todoist and Reminders** show a flat list, not the route to a goal.
+- **Notion** can hold a roadmap, but you build and maintain it yourself.
+- **ChatGPT** can't see your plan or change it, and loses the thread.
 
 Mindtrail's bet: the plan should be something you can see, and the assistant
-should edit that plan directly instead of describing changes for you to make.
+should edit it directly instead of describing changes for you to make.
 
-## Four rules from using it every day
+## Three decisions behind the design
 
-Four design principles came out of using it every day:
+### 1. An assistant that can't take anything away without asking
 
-- **Show the whole plan.** A goal should look like a route, with where you are,
-  what's next, and where it ends.
-- **The assistant works on the plan.** Advice should become a change on the map,
-  not a paragraph to copy out.
-- **Ask before assuming.** One good question beats generic advice.
-- **Show where everything came from.** Anything created automatically shows its
-  source.
-
-## Designing an assistant that edits the plan
-
-The assistant is AI inside a workflow, not a chat window next to one. It works
-on the same map you do, which raises the stakes: a wrong answer in a chat is
-text you can ignore, while a wrong edit changes your plan. So the design keeps
-you in charge at every step:
-
-- **It asks before acting.** Before suggesting a plan, it asks one question,
-  with tappable answers drawn from your own notes, instead of guessing.
-- **Nothing is lost without your yes.** Suggested stops appear dashed until you
-  accept them, and deletions wait for your yes.
-- **It shows its sources.** Anything created from an email names where it came
-  from and links back to the original.
-- **It fails visibly.** Every request ends in a state you can see and act on,
-  and when one model is unavailable it switches to a backup instead of hanging.
-- **Its memory is yours to edit.** What it remembers about you is a list of
-  saved facts you can see and edit.
-
-<Callout label="Principle">
-The assistant can change your plan, but it can't take anything away without asking.
-</Callout>
-
-## From a map of goals to a plan for today
-
-### A map of every goal
-
-Each journey opens as a map. Its paths are colored lines of stops, in order,
-ending at a flag for the goal. A filled circle with a check is done. A solid one
-is accepted. A dashed one is a suggestion still waiting for your yes. The next
-stop is tagged, so you can see where you are in a second. Click a stop to open
-its page, tick the circle to finish it, or drag it along its line, or onto
-another one, to reorder. A "Next up" list across all paths answers what to do
-next.
-
-![A journey as a map: colored paths of stops, the next stop on each tagged, with the assistant open beside it](/media/mindtrail/map.png)
-
-### An assistant that plans with you
-
-The assistant sits beside the map and works on it.
-
-- **Asks first.** Before suggesting a plan, it asks one question with tappable
-  answers drawn from your own notes.
-- **Advises with context.** It knows your goals, what you've told it, and what
-  you've uploaded, so advice fits you.
-- **Changes the map.** Ask for a new path, a reordered step, or a daily goal and
-  it appears on the map. Deletions wait for your yes.
-- **Remembers.** Preferences you mention become saved facts you can see and
-  edit, so it never asks twice.
-- **Reads what you share.** Drop in a resume or paste a screenshot.
-- **Adapts.** Record a result and it offers to rebuild the rest of the route
-  around it.
+A wrong answer in a chat is text you can ignore. A wrong edit changes your
+plan. So the assistant asks one question before suggesting a plan, with
+tappable answers drawn from your notes. Suggested stops appear dashed until
+you accept them, deletions wait for your yes, and what it remembers about you
+is a list you can see and edit.
 
 ![The assistant asking which kind of internship before suggesting daily goals](/media/mindtrail/assistant.png)
 
-### Zooming into a step
+### 2. Today shows only what to do now
 
-Open any stop to see its own route of smaller steps and daily goals. Long routes
-show the next three stops, with the rest one click away, and only the next stop
-shows its full instructions. Dropdowns and date pickers became one plain-language
-box: type *"measure my jump by Friday"* and the assistant fills in the title,
-the how-to, what to record, and the due date.
-
-![A step's route: the next three stops, the next one expanded, everything else one line](/media/mindtrail/step.png)
-
-### Today, for doing
-
-The map shows the whole plan. Today shows only what to do now. The first version
-opened on a painting that filled the screen, a wall of widgets, and a featured
-card that repeated the first to-do. Now the header is half the height and the
-to-dos come right after it, grouped into Classes, Journeys, and Other. Star three
-as today's focus and a live "2 of 3 done" count tracks them. Checking a to-do
-crosses it off in place, and the trash can moves it to an archive where it can
-be put back. Cluttered class titles like *W7M13: Design and Tech: Lighting [D10:
-INTRO TO THEATRE F26]* became *Design and Tech: Lighting*, with the course
-name underneath.
+The first Today opened on a painting that filled the screen, a wall of
+widgets, and a featured card that repeated the first to-do. Now the header is
+half the height and the to-dos come right after it, grouped into Classes,
+Journeys, and Other. Star three as today's focus, and cluttered class titles
+like *W7M13: Design and Tech: Lighting [D10: INTRO TO THEATRE F26]* become
+*Design and Tech: Lighting*.
 
 ![Today: three starred to-dos up top, then Classes and Journeys, each a single clean line](/media/mindtrail/today.png)
 
-### Showing the source
+### 3. Everything created automatically shows its source
 
-Job to-dos are created automatically from recruiting emails, so trust
-matters. Each one names the company, flags when that application has closed,
-and opens a card with a preview of the original email and a one-click link to
-it in Gmail.
+Job to-dos come from recruiting emails, so trust matters. Each one names the
+company, flags when the application has closed, and opens a card with the
+original email and a link to it in Gmail. When something fails, it says so: a
+dropped connection used to freeze the chat on "Thinking…", and now every
+request ends in a state you can act on, with a backup model when one is down.
 
 ![A job to-do's card: the company, the application status, and the email it came from](/media/mindtrail/source-card.png)
 
-### Designing for failure
+## What shipped
 
-Daily use surfaced the moments that break trust: a dropped connection that
-froze the chat on "Thinking…", and emails that failed silently in the
-background. Every request now ends in a clear state you can act on, the chat
-keeps accepting messages while it works, and the app switches to a backup
-model when one is unavailable. All motion is short and eased, and respects
-reduced-motion settings.
+### A map of every goal
+
+Paths of stops end at a flag. A dashed stop is a suggestion waiting for your
+yes, and the next stop is tagged. Tick a stop to finish it, or drag it to
+reorder.
+
+### Zooming into a step
+
+Each stop opens its own route. Long routes show the next three stops, and one
+plain-language box replaces the form: type *"measure my jump by Friday"* and
+the assistant fills in the title, how-to, and due date.
+
+![A step's route: the next three stops, the next one expanded, everything else one line](/media/mindtrail/step.png)
 
 ## Daily use drove every redesign
 
-I was Mindtrail's first daily user, and the redesign above is a record of
-that feedback: the page reload that made checked-off to-dos vanish, the route
-that grew to fifteen stops, the suggestions that ignored what I'd already
-said, and the job to-dos left over from applications that had already
-closed. Each one became a design change I could verify against the same
-screen that showed the problem.
-
-## Local-first, with no account to create
-
-Mindtrail runs locally as a browser app, with no server to host and no
-account to create. It connects to Gmail, Google Calendar, and Canvas with your
-own sign-in, and everything it learns stays on your machine.
-
-## Checking every fix against the screen that showed the problem
-
-Whenever something felt wrong, I captured the screen, redesigned it, and
-checked the fix against that same screen, using my own classes, applications,
-and goals rather than mock content. The screenshots on this page use sample
-data. Underneath, memory search
-was tuned against a 90-question benchmark split into a tuning set and a
-held-out set, and it found the right past note for every held-out question.
-Designed, built, and shipped solo, from problem framing to front end to back
-end.
+So far the feedback is my own daily use, with my real classes, applications
+and goals. Each redesign above started as something that got in my way: to-dos
+that vanished on reload, a route that grew to fifteen stops, suggestions that
+ignored what I'd said, job to-dos for closed applications. I checked each fix
+against the screen that showed the problem. Memory search found the right past
+note for all 45 held-out questions in a 90-question benchmark. Screenshots here
+use sample data.

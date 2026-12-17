@@ -21,148 +21,74 @@ metrics:
 order: 3
 ---
 
-## At a glance
+## A camera that helps before the shutter
 
-Framelight is a camera app that watches your live preview, scores nearby
-reframings against the one you're holding, and overlays a direction to move
-in (left, closer, lower) until the frame in front of you is the strongest
-one available. Everything runs on-device: a bundled TFLite composition
-model, MLKit face detection, and OpenCV edge detection for scenes without a
-person in them. No photo ever leaves the phone to get scored.
+Framelight is a camera app that watches your live preview and points you toward
+a stronger frame (left, closer, lower) before you take the photo. Six of us
+build it, each owning a part of the app. I own the screens people touch most:
+the photo viewer, the gallery, the zoom control, and the on-screen guidance.
+Ten of my pull requests are merged. Scoring runs on the phone with the team's
+on-device model, so no photo is uploaded to get scored.
 
-## Constraints I designed around
+- **Nothing leaves the phone.** Every frame is scored on-device.
+- **Guidance before the shutter.** It has to feel like part of holding the
+  phone, not a report you wait for.
+- **Real devices only.** The camera code doesn't run in Expo Go, so every
+  change is checked on a real phone.
 
-- **Nothing leaves the phone.** Every frame is scored on-device, so the model
-  has to be small: a 224×224 input on a MobileNetV2 backbone.
-- **Guidance before the shutter.** Scoring runs on the live preview, fast
-  enough to feel like part of holding the phone.
-- **Native code from day one.** The camera, TFLite and OpenCV don't run in Expo
-  Go, so every change is checked on a real device.
-- **Prove the loop before polish.** Capture polish and App Store packaging wait
-  until the guidance holds up on real shoots.
+## People feel a photo is off but can't say why
 
-## Phones fixed exposure, not composition
+Phone cameras fixed exposure, focus, and stabilization years ago. Composition
+is still on the person holding the phone, and most people never learned it. The
+result is a sharp photo that feels wrong, and nothing tells you why. You just
+don't post it.
 
-Phone cameras solved exposure, focus, and stabilization years ago. They
-did nothing for composition, which is still entirely on the person holding
-the phone, and most people never learned it. The result is a photo that's
-technically sharp and instinctively unsatisfying, and no error message ever
-tells you why. You just don't post it.
+It's for people whose phone is their camera: travel, friends, everyday moments.
+Editing apps like Snapseed and Lightroom help after the shot, as a crop, when
+the better angle is already gone. Courses teach rules in the abstract. None of
+them help while the camera is still open.
 
-Photography apps that do address composition mostly do it after the fact:
-crop suggestions in an editor, or a course you'd have to go take. By the
-time you're editing, the moment that would have made the photo is gone.
+## Three decisions behind the camera
 
-## For people who feel a photo is off but can't say why
+### 1. Taking the AUTO button off the camera
 
-Someone taking photos with their phone as their primary camera, not a
-hobbyist with a DSLR who already has the vocabulary, and not someone who
-only wants filters. Specifically: people who take a lot of photos of people
-and scenes casually (travel, friends, everyday moments) and can feel when a
-photo is a little off but can't name what to change, in the three seconds
-before they'd normally just tap the shutter anyway.
+My first pass put an AUTO button in the camera's top bar that takes the photo
+as soon as the framing reads "perfect". A teammate tested it on their own phone
+and pointed out that "AUTO" on a camera could just as well mean auto exposure,
+zoom, or shutter speed. A better label wouldn't fix a control people couldn't
+predict, so I took the button off the camera, kept the feature in Settings, and
+set it aside to redesign with the teammates working on guidance.
 
-## Every tool helps after the shot
+### 2. A zoom dial instead of fixed buttons
 
-- **Built-in camera apps (iOS/Android)**: handle exposure and focus, say
-  nothing about framing.
-- **Editing apps (Snapseed, Lightroom mobile)**: composition help arrives
-  after the shot, as a crop tool, when the alternative angle is already gone.
-- **Photography-education apps and content**: teach composition rules in
-  the abstract, disconnected from the specific frame in front of you right now.
+Fixed 1x and 2x buttons don't match the lenses every phone actually has. So
+zoom is a dial: hold and slide to scrub, with presets matched to each phone's
+real lenses.
 
-None of them close the loop *while the camera is still open*. That gap is
-the whole product.
+### 3. Guidance that only claims what it knows
 
-## Guidance has to arrive before the shutter
+Running it on real shoots showed that "Perfect" came from score history, not
+verified movement, so it could say "closer" after you'd already moved closer.
+Guidance that's occasionally wrong about direction is worse than guidance that
+says less. So tracking now pins the subject using the phone's motion sensors,
+"Perfect" is stricter, and the app says what it can't see: "Can't see anything"
+when the picture is pitch black, and "Cut off. Move left" when the subject
+touches the edge of the frame.
 
-Composition feedback is only useful if it arrives before the shutter, and
-it only feels useful if it's specific to *this* frame, not a rule you have
-to translate yourself. That means the guidance has to be computed from the
-live preview, continuously, fast enough to feel like part of holding the
-phone rather than a report you wait for.
+## What shipped
 
-The second insight was architectural: composition scoring doesn't need a
-huge model. A model trained to rank *candidate crops of the same scene*
-against each other is a much smaller problem than "is this a good photo,"
-and it's small enough to run on-device at interactive speed.
-
-## Scoring reframings on-device, in real time
-
-The app classifies each frame into one of two modes and generates
-subject-aware candidate crops accordingly:
-
-- **Human mode**: MLKit detects a dominant face, expands it into an
-  approximate portrait subject box, and generates portrait-oriented crops
-  around it.
-- **Scene mode**: no face detected, so OpenCV edge detection estimates the
-  scene's focal region and generates thirds, center, tight, and wide crops
-  around it.
-
-A TFLite model (`nima_composition.tflite`, MobileNetV2 preprocessing, 5-bin
-output) scores each candidate; those scores fuse with heuristic composition
-features. The best candidate becomes an overlay: a direction, not a grade.
-When the current frame keeps beating its alternatives across several
-frames, that's treated as a local maximum and the app tells you you're
-ready, a deliberately narrow claim: best among the generated candidates,
-not "the best possible photo."
-
-## Real shoots reordered the roadmap
-
-The known-limitations list *is* the feedback loop right now: running the
-app on my own shooting sessions surfaced that motion verification wasn't
-real yet. "Perfect" and "Good" states were driven by score history, not
-actual verified camera movement, which meant the guidance could tell you
-"closer" after you'd already moved closer. That's now the top item on the
-roadmap, ahead of any visual polish, because a guidance system that's
-occasionally lying about direction is worse than one that says less.
-
-Human detection being face-only (not full-body) was the other real gap,
-found by pointing the camera at group shots and portraits where the face
-box under-represented the actual subject, which is next after motion
-verification.
-
-## Redesigning the camera and gallery with a team of six
-
-Six of us build Framelight, each owning a part of the app. I took the screens
-people touch most: the photo viewer, the gallery, the zoom control and the
-on-screen guidance. My first redesigns went through a teammate who tested each
-one on their own phone before it merged.
-
-That review changed the design. My first pass put an AUTO button in the
-camera's top bar that takes the photo as soon as the framing reads "perfect".
-My teammate pointed out that "AUTO" on a camera could just as well mean auto
-exposure, zoom or shutter speed. A better label wouldn't fix a control people
-couldn't predict, so I took the button off the camera, kept the feature in
-Settings, and set it aside to redesign with the teammates working on guidance.
-
-What shipped from that work:
-
-- **A photo viewer that never covers the photo.** Its share, favorite, edit and
-  delete bars sit above and below the image and fade on tap.
+- **A photo viewer that never covers the photo.** Share, favorite, edit and
+  delete sit above and below the image and fade on tap.
 - **A gallery built for picking keepers:** favorites with a filter, a swipeable
   filmstrip, and multi-select to favorite or delete in one go.
-- **A zoom dial instead of fixed buttons.** Hold and slide to scrub, with
-  presets matched to each phone's actual lenses.
-- **Guidance that admits what it can't see:** a level for tilt, "Can't see
-  anything" when the picture is pitch black, and "Cut off. Move left" when
-  the subject touches the edge of the frame.
+- **A zoom dial** with hold-to-scrub and per-phone lens presets.
+- **Guidance you can trust:** a level for tilt, a tracked box that stays on the
+  subject, and plain warnings when the frame can't be read.
 
-## Proving the loop before launch
+## In the hands of 50+ beta testers
 
-Pre-launch. The current build is intentionally scoped to prove the
-feedback loop works end to end on real hardware before investing in
-capture polish, App Store packaging, or marketing. Distribution work
-starts once the core loop holds up across enough real devices and lighting
-conditions that it's worth someone's first impression.
-
-## Built around the runtime loop
-
-Built feature-first around the actual runtime loop rather than the file
-structure: `camera-capture` for the UI/permissions/preview, and
-`composition-guidance` (analyzer, subject detection, candidate crops,
-TFLite scoring, overlay) as the feature that actually matters, with
-`entities` and `shared` kept deliberately thin underneath. Every native
-dependency (VisionCamera, TFLite, OpenCV, worklets) gets validated with
-`tsc --noEmit`, lint, and a real native run before it ships, because this
-class of bug never shows up in Expo Go.
+Framelight is in beta with 50+ testers on iOS and Android, and pre-launch on
+purpose: the guidance has to hold up across real devices and lighting before
+it's worth someone's first impression. Next is detecting the whole person, not
+just the face, since group shots and portraits showed the face box
+under-represents the subject.
