@@ -24,17 +24,17 @@ const playfairDisplay = Playfair_Display({
 });
 
 const description =
-  "Product-minded software engineer. Case studies on Mindtrail, Framelight, and Chora: the problem, the insight, and the process behind each.";
+  "Product designer and engineer. Case studies on Mindtrail, Framelight, and Chora: the problem, the insight, and the process behind each.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Ronald Wen, Product engineer",
+    default: "Ronald Wen, Product designer & engineer",
     template: "%s, Ronald Wen",
   },
   description,
   openGraph: {
-    title: "Ronald Wen, Product engineer",
+    title: "Ronald Wen, Product designer & engineer",
     description,
     url: site.url,
     siteName: "Ronald Wen",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ronald Wen, Product engineer",
+    title: "Ronald Wen, Product designer & engineer",
     description,
   },
 };
