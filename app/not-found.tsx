@@ -8,7 +8,7 @@ export default function NotFound() {
         Nothing shipped at this address.
       </h1>
       <p className="mt-4 max-w-md text-[16px] leading-relaxed text-muted">
-        The page you're looking for doesn't exist, or moved. Here's the
+        The page you&apos;re looking for doesn&apos;t exist, or moved. Here&apos;s the
         rest of the work.
       </p>
       <Link
