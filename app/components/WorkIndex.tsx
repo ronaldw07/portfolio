@@ -14,7 +14,7 @@ function FeaturedProject({ project }: { project: Project }) {
 
   return (
     <Reveal>
-      <article className="mt-8 rounded-2xl border border-line bg-paper px-6 py-10 sm:px-12 sm:py-14">
+      <article className="mt-6 rounded-2xl border border-line bg-paper px-6 pt-6 pb-10 sm:px-12 sm:pt-8 sm:pb-14">
         <ChoraDemo />
 
         <div className="mt-12 grid gap-10 sm:grid-cols-[1fr_auto] sm:items-end sm:gap-16">
@@ -70,12 +70,62 @@ function FeaturedProject({ project }: { project: Project }) {
   );
 }
 
+/** A project with a screenshot: the picture gets half the row. */
+function CoverRow({ project, cover }: { project: Project; cover: string }) {
+  return (
+    <Link
+      href={`/work/${project.slug}`}
+      className="group grid gap-8 border-b border-line py-10 md:grid-cols-2 md:items-center md:gap-14"
+    >
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-paper md:order-last">
+        <Image
+          src={cover}
+          alt={project.coverAlt ?? ""}
+          fill
+          sizes="(min-width: 1152px) 508px, (min-width: 768px) 45vw, 100vw"
+          className="object-cover object-top"
+        />
+      </div>
+
+      <div>
+        <div className="flex items-start gap-4">
+          {project.logo && <ProjectLogo src={project.logo} alt={`${project.title} logo`} />}
+          <div>
+            <div className="flex items-baseline gap-3">
+              <h3 className="font-serif text-3xl">{project.title}</h3>
+              {project.status && (
+                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-faint">
+                  {project.status}
+                </span>
+              )}
+            </div>
+            <p className="mt-1 text-[13px] text-faint">{project.role}</p>
+          </div>
+        </div>
+        {project.outcome && (
+          <p className="mt-6 font-serif text-xl leading-snug sm:text-2xl">{project.outcome}</p>
+        )}
+        <p className="mt-3 text-[15px] leading-relaxed text-muted">{project.blurb}</p>
+        {project.metrics[0] && (
+          <p className="mt-4 flex items-baseline gap-2.5 text-[13px] text-faint">
+            <span className="font-serif text-xl text-accent">{project.metrics[0].value}</span>
+            {project.metrics[0].label}
+          </p>
+        )}
+        <span className="link-underline mt-6 inline-block font-mono text-[13px] text-foreground">
+          View case study →
+        </span>
+      </div>
+    </Link>
+  );
+}
+
 export function WorkIndex({ projects }: { projects: Project[] }) {
   const featured = projects.find((project) => project.slug === FEATURED_SLUG);
   const rest = projects.filter((project) => project.slug !== FEATURED_SLUG);
 
   return (
-    <section id="work" className="mx-auto max-w-6xl px-6 py-16 sm:px-10 sm:py-20">
+    <section id="work" className="mx-auto max-w-6xl px-6 pt-6 pb-16 sm:px-10 sm:pb-20">
       <Reveal>
         <h2 className="flex items-center gap-3 font-serif text-2xl sm:text-3xl">
           <Dot />
@@ -88,56 +138,50 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
       <div className={`border-t border-line ${featured ? "mt-10" : "mt-8"}`}>
         {rest.map((project, index) => (
           <Reveal key={project.slug} delay={index * STAGGER_MS}>
-            <Link
-              href={`/work/${project.slug}`}
-              className="group flex flex-col gap-3 border-b border-line py-6 transition-colors duration-300 hover:bg-paper sm:flex-row sm:items-baseline sm:justify-between sm:gap-8 sm:px-2 sm:-mx-2"
-            >
-              <div className="flex items-start gap-4 sm:w-[42%]">
-                {project.logo && (
-                  <ProjectLogo src={project.logo} alt={`${project.title} logo`} />
-                )}
-                <div>
-                  <div className="flex items-baseline gap-3">
-                    <h3 className="font-serif text-2xl transition-transform duration-300 ease-[var(--ease-out)] group-hover:translate-x-1 sm:text-[26px]">
-                      {project.title}
-                    </h3>
-                    {project.status && (
-                      <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-faint">
-                        {project.status}
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-1 text-[13px] text-faint">{project.role}</p>
-                </div>
-              </div>
-
-              <div className="max-w-md">
-                {project.outcome && (
-                  <p className="mb-2 font-serif text-lg leading-snug text-foreground">{project.outcome}</p>
-                )}
-                <p className="text-[15px] leading-relaxed text-muted">{project.blurb}</p>
-                {project.metrics[0] && (
-                  <p className="mt-3 flex items-baseline gap-2.5 text-[13px] text-faint">
-                    <span className="font-serif text-xl text-accent">{project.metrics[0].value}</span>
-                    {project.metrics[0].label}
-                  </p>
-                )}
-              </div>
-
-              <div
-                aria-hidden={!project.cover}
-                className="relative hidden aspect-[4/3] w-44 shrink-0 self-center overflow-hidden rounded-xl border border-line bg-paper lg:block"
-                style={project.cover ? undefined : { visibility: "hidden" }}
+            {project.cover ? (
+              <CoverRow project={project} cover={project.cover} />
+            ) : (
+              <Link
+                href={`/work/${project.slug}`}
+                className="group flex flex-col gap-3 border-b border-line py-6 transition-colors duration-300 hover:bg-paper sm:flex-row sm:items-baseline sm:justify-between sm:gap-8 sm:px-2 sm:-mx-2"
               >
-                {project.cover && (
-                  <Image src={project.cover} alt="" fill sizes="176px" className="object-cover object-top" />
-                )}
-              </div>
+                <div className="flex items-start gap-4 sm:w-[42%]">
+                  {project.logo && (
+                    <ProjectLogo src={project.logo} alt={`${project.title} logo`} />
+                  )}
+                  <div>
+                    <div className="flex items-baseline gap-3">
+                      <h3 className="font-serif text-2xl transition-transform duration-300 ease-[var(--ease-out)] group-hover:translate-x-1 sm:text-[26px]">
+                        {project.title}
+                      </h3>
+                      {project.status && (
+                        <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-faint">
+                          {project.status}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 text-[13px] text-faint">{project.role}</p>
+                  </div>
+                </div>
 
-              <span className="hidden shrink-0 font-mono text-[13px] text-foreground opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:inline">
-                View case study →
-              </span>
-            </Link>
+                <div className="max-w-md">
+                  {project.outcome && (
+                    <p className="mb-2 font-serif text-lg leading-snug text-foreground">{project.outcome}</p>
+                  )}
+                  <p className="text-[15px] leading-relaxed text-muted">{project.blurb}</p>
+                  {project.metrics[0] && (
+                    <p className="mt-3 flex items-baseline gap-2.5 text-[13px] text-faint">
+                      <span className="font-serif text-xl text-accent">{project.metrics[0].value}</span>
+                      {project.metrics[0].label}
+                    </p>
+                  )}
+                </div>
+
+                <span className="hidden shrink-0 font-mono text-[13px] text-foreground opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:inline">
+                  View case study →
+                </span>
+              </Link>
+            )}
           </Reveal>
         ))}
       </div>
