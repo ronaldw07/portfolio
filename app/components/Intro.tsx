@@ -215,7 +215,7 @@ export function Intro() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden">
+    <section ref={sectionRef} id="intro" className="relative overflow-hidden">
       <p className="sr-only">{site.name}</p>
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
       <div className="mx-auto max-w-6xl px-6 pt-24 pb-4 sm:px-10">
