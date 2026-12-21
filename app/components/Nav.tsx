@@ -35,12 +35,12 @@ export function Nav() {
 
         <div className="flex items-center gap-6 text-[13px] text-muted sm:gap-8">
           {isCaseStudy ? (
-            <Link href="/#work" className="pressable link-underline">
+            <Link href="/#work" className="pressable link-underline tap-target">
               All work
             </Link>
           ) : (
             navLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="pressable link-underline hidden sm:inline">
+              <Link key={link.href} href={link.href} className="pressable link-underline hidden tap-target sm:inline">
                 {link.label}
               </Link>
             ))
@@ -49,7 +49,7 @@ export function Nav() {
             href={site.links.resume}
             target="_blank"
             rel="noreferrer"
-            className="pressable link-underline text-foreground"
+            className="pressable link-underline tap-target text-foreground"
           >
             Resume
           </a>
@@ -57,7 +57,7 @@ export function Nav() {
             href={site.links.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="pressable link-underline text-foreground"
+            className="pressable link-underline tap-target text-foreground"
           >
             LinkedIn
           </a>

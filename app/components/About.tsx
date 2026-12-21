@@ -44,15 +44,8 @@ export function About() {
             </p>
             <p>
               I recently completed Break Through Tech&apos;s AI Studio
-              fellowship, on a team that worked with Chewy to detect
-              AI-generated text. We trained on HC3, a corpus of paired human
-              and ChatGPT answers, built from TF-IDF and logistic regression
-              up to a Keras neural net, then stress tested it against
-              paraphrased AI text to see where detectors break. We shipped a
-              live Streamlit demo anyone can paste text into. Now I&apos;m
-              deliberately building range across the full product stack:
-              management, design, and engineering, plus the AI, agent, and
-              infrastructure layers most products now run on.
+              fellowship, where my team and Chewy built and shipped a live
+              detector for AI-generated text.
             </p>
             <p>
               Every case study here follows how I work: a real problem and the
@@ -62,7 +55,7 @@ export function About() {
             </p>
           </div>
 
-          <span className="mt-8 block max-w-[420px] overflow-hidden rounded-xl border border-line bg-paper">
+          <span className="mt-8 block max-w-[280px] overflow-hidden rounded-xl border border-line bg-paper">
             <Image
               src={ME_PHOTO}
               alt="Ronald Wen"
@@ -77,7 +70,7 @@ export function About() {
           <dl className="flex flex-col gap-6">
             {facts.map((fact) => (
               <div key={fact.label}>
-                <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-faint">
+                <dt className="font-mono text-[12px] uppercase tracking-[0.1em] text-faint">
                   {fact.label}
                 </dt>
                 <dd className="mt-1 text-[15px] text-foreground">{fact.value}</dd>
@@ -85,14 +78,14 @@ export function About() {
             ))}
 
             <div>
-              <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-faint">
+              <dt className="font-mono text-[12px] uppercase tracking-[0.1em] text-faint">
                 Currently learning
               </dt>
               <dd className="mt-2 flex flex-wrap gap-2">
                 {currentlyLearning.map((topic) => (
                   <span
                     key={topic}
-                    className="grow rounded-full border border-line px-3 py-1 text-center text-[13px] text-foreground"
+                    className="rounded-full border border-line px-3 py-1 text-center text-[13px] text-foreground"
                   >
                     {topic}
                   </span>
@@ -102,7 +95,7 @@ export function About() {
           </dl>
 
           <div>
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.1em] text-faint">
+            <h3 className="font-mono text-[12px] uppercase tracking-[0.1em] text-faint">
               Outside of work
             </h3>
             <p className="mt-2 max-w-[280px] text-[15px] leading-relaxed text-muted">

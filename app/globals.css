@@ -98,6 +98,17 @@ html {
   transform: scale(0.97);
 }
 
+/* Extends a small text link's hit area to 44px tall without moving its underline. */
+.tap-target {
+  position: relative;
+}
+
+.tap-target::before {
+  content: "";
+  position: absolute;
+  inset: -13px -6px;
+}
+
 /* An underline that grows from the left on hover — pointer devices only, so a
    tap on a phone doesn't leave a stuck hover state. */
 .link-underline {

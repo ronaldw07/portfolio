@@ -24,11 +24,11 @@ export function OpenSource() {
               className="group flex h-full flex-col bg-paper p-7 transition-colors duration-300 hover:bg-background"
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-faint">
+                <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-faint">
                   {entry.repo}
                 </span>
                 <span
-                  className="font-mono text-[10px] uppercase tracking-[0.1em]"
+                  className="font-mono text-[12px] uppercase tracking-[0.1em]"
                   style={{ color: entry.merged ? "var(--accent)" : "var(--faint)" }}
                 >
                   {entry.merged ? "Merged" : "Open"}
@@ -39,7 +39,7 @@ export function OpenSource() {
                 {entry.title}
               </h3>
 
-              <p className="mt-2 text-[14px] leading-relaxed text-muted">
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">
                 {entry.description}
               </p>
             </a>

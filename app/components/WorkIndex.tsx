@@ -22,7 +22,7 @@ function FeaturedProject({ project }: { project: Project }) {
             <div className="flex items-baseline gap-3">
               <h3 className="font-serif text-3xl sm:text-4xl">{project.title}</h3>
               {project.status && (
-                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-faint">
+                <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-faint">
                   {project.status}
                 </span>
               )}
@@ -42,7 +42,7 @@ function FeaturedProject({ project }: { project: Project }) {
                 )}
               </figure>
             )}
-            <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-[13px] text-foreground">
+            <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 text-[15px] text-foreground">
               <Link href={`/work/${project.slug}`} className="pressable link-underline">
                 View case study →
               </Link>
@@ -70,21 +70,30 @@ function FeaturedProject({ project }: { project: Project }) {
   );
 }
 
-/** A project with a screenshot: the picture gets half the row. */
-function CoverRow({ project, cover }: { project: Project; cover: string }) {
+/** Every project after the featured one: the picture gets half the row. */
+function CoverRow({ project }: { project: Project }) {
   return (
     <Link
       href={`/work/${project.slug}`}
       className="group grid gap-8 border-b border-line py-10 md:grid-cols-2 md:items-center md:gap-14"
     >
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-paper md:order-last">
-        <Image
-          src={cover}
-          alt={project.coverAlt ?? ""}
-          fill
-          sizes="(min-width: 1152px) 508px, (min-width: 768px) 45vw, 100vw"
-          className="object-cover object-top"
-        />
+        {project.cover ? (
+          <Image
+            src={project.cover}
+            alt={project.coverAlt ?? ""}
+            fill
+            sizes="(min-width: 1152px) 508px, (min-width: 768px) 45vw, 100vw"
+            className="object-cover object-top"
+          />
+        ) : (
+          // No screenshot yet: the logo holds the space so every row keeps the same shape.
+          project.logo && (
+            <span className="absolute inset-0 flex items-center justify-center">
+              <ProjectLogo src={project.logo} alt="" size="lg" />
+            </span>
+          )
+        )}
       </div>
 
       <div>
@@ -94,7 +103,7 @@ function CoverRow({ project, cover }: { project: Project; cover: string }) {
             <div className="flex items-baseline gap-3">
               <h3 className="font-serif text-3xl">{project.title}</h3>
               {project.status && (
-                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-faint">
+                <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-faint">
                   {project.status}
                 </span>
               )}
@@ -112,7 +121,7 @@ function CoverRow({ project, cover }: { project: Project; cover: string }) {
             {project.metrics[0].label}
           </p>
         )}
-        <span className="link-underline mt-6 inline-block font-mono text-[13px] text-foreground">
+        <span className="link-underline mt-6 inline-block text-[15px] text-foreground">
           View case study →
         </span>
       </div>
@@ -138,50 +147,7 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
       <div className={`border-t border-line ${featured ? "mt-10" : "mt-8"}`}>
         {rest.map((project, index) => (
           <Reveal key={project.slug} delay={index * STAGGER_MS}>
-            {project.cover ? (
-              <CoverRow project={project} cover={project.cover} />
-            ) : (
-              <Link
-                href={`/work/${project.slug}`}
-                className="group flex flex-col gap-3 border-b border-line py-6 transition-colors duration-300 hover:bg-paper sm:flex-row sm:items-baseline sm:justify-between sm:gap-8 sm:px-2 sm:-mx-2"
-              >
-                <div className="flex items-start gap-4 sm:w-[42%]">
-                  {project.logo && (
-                    <ProjectLogo src={project.logo} alt={`${project.title} logo`} />
-                  )}
-                  <div>
-                    <div className="flex items-baseline gap-3">
-                      <h3 className="font-serif text-2xl transition-transform duration-300 ease-[var(--ease-out)] group-hover:translate-x-1 sm:text-[26px]">
-                        {project.title}
-                      </h3>
-                      {project.status && (
-                        <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-faint">
-                          {project.status}
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-1 text-[13px] text-faint">{project.role}</p>
-                  </div>
-                </div>
-
-                <div className="max-w-md">
-                  {project.outcome && (
-                    <p className="mb-2 font-serif text-lg leading-snug text-foreground">{project.outcome}</p>
-                  )}
-                  <p className="text-[15px] leading-relaxed text-muted">{project.blurb}</p>
-                  {project.metrics[0] && (
-                    <p className="mt-3 flex items-baseline gap-2.5 text-[13px] text-faint">
-                      <span className="font-serif text-xl text-accent">{project.metrics[0].value}</span>
-                      {project.metrics[0].label}
-                    </p>
-                  )}
-                </div>
-
-                <span className="hidden shrink-0 font-mono text-[13px] text-foreground opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:inline">
-                  View case study →
-                </span>
-              </Link>
-            )}
+            <CoverRow project={project} />
           </Reveal>
         ))}
       </div>
