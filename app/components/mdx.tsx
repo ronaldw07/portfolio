@@ -29,7 +29,7 @@ function H3({ children }: HeadingProps) {
 
 function P({ children }: HeadingProps) {
   return (
-    <p className="mt-5 text-[16px] leading-[1.75] text-muted first:mt-0">
+    <p className="mt-5 text-[17px] leading-[1.75] text-muted first:mt-0">
       {children}
     </p>
   );
@@ -37,7 +37,7 @@ function P({ children }: HeadingProps) {
 
 function Ul({ children }: HeadingProps) {
   return (
-    <ul className="mt-5 list-disc space-y-2 pl-5 text-[16px] leading-[1.75] text-muted marker:text-faint">
+    <ul className="mt-5 list-disc space-y-2 pl-5 text-[17px] leading-[1.75] text-muted marker:text-faint">
       {children}
     </ul>
   );
@@ -45,7 +45,7 @@ function Ul({ children }: HeadingProps) {
 
 function Ol({ children }: HeadingProps) {
   return (
-    <ol className="mt-5 list-decimal space-y-2 pl-5 text-[16px] leading-[1.75] text-muted marker:text-faint">
+    <ol className="mt-5 list-decimal space-y-2 pl-5 text-[17px] leading-[1.75] text-muted marker:text-faint">
       {children}
     </ol>
   );
@@ -99,7 +99,7 @@ function Callout({
 }) {
   return (
     <div className="mt-8 rounded-xl border border-line bg-paper px-6 py-5">
-      <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-faint">
+      <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-faint">
         {label}
       </p>
       <div className="mt-2 text-[15px] leading-relaxed text-foreground">

@@ -102,7 +102,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="pressable rounded-full bg-foreground px-6 py-3 text-[14px] text-background transition-opacity duration-200 disabled:opacity-60"
+        className="pressable rounded-full bg-foreground px-6 py-3 text-[15px] text-background transition-opacity duration-200 disabled:opacity-60"
       >
         {status === "submitting" ? "Sending…" : "Send"}
       </button>

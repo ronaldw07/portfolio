@@ -8,11 +8,9 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-6 py-16 sm:px-10 sm:py-20">
         <div className="grid gap-12 sm:grid-cols-2 sm:gap-20">
           <div>
-            <p className="font-serif text-3xl leading-[1.15] sm:text-5xl sm:leading-[1.1]">
-              Working on something where
-              <br className="hidden sm:block" /> the product question is the
-              hard part?
-            </p>
+            <h2 className="font-serif text-3xl leading-[1.15] sm:text-5xl sm:leading-[1.1]">
+              Working on something where the product question is the hard part?
+            </h2>
 
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-[15px]">
               <a
@@ -46,11 +44,11 @@ export function Footer() {
         </div>
 
         <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">
+          <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-faint">
             © {new Date().getFullYear()} {site.name} · {site.location}
           </p>
           <p className="text-[12px] text-faint">Cookieless analytics count page views, nothing personal.</p>
-          <div className="flex gap-6 font-mono text-[11px] uppercase tracking-[0.1em] text-faint">
+          <div className="flex gap-6 text-[12px] text-faint">
             <Link href="/privacy" className="pressable link-underline">
               Privacy
             </Link>

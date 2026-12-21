@@ -5,7 +5,7 @@ export const site = {
   url: "https://ronaldwen.vercel.app",
 
   /** What you're up to right now. Shown at the top of the home page. */
-  now: "Shipping Chora, in the Chewy AI Studio fellowship, studying at UC Irvine",
+  now: "Shipping Chora, studying at UC Irvine",
 
   /** The one line someone remembers after they close the tab. */
   positioning:
@@ -13,7 +13,6 @@ export const site = {
 
   intro: [
     "I'm a Computer Science and Informatics student at UC Irvine who designs the whole experience: who it's for, what it should feel like, and the small decisions that decide whether someone comes back.",
-    "I prototype in real code, so every idea gets tested on a real screen, and I ship what holds up. Most of what's below started as a problem I kept running into myself.",
   ],
 
   links: {

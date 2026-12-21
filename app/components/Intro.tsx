@@ -220,10 +220,10 @@ export function Intro() {
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
       <div className="mx-auto max-w-6xl px-6 pt-24 pb-4 sm:px-10">
         <div ref={nameRef} aria-hidden="true" className="h-16 sm:h-32" />
-        <p className="relative mt-5 flex items-baseline gap-2.5 text-[14px] text-foreground">
+        <p className="relative mt-5 flex items-baseline gap-2.5 text-[15px] text-foreground">
           <Dot live />
           <span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">Now</span>
+            <span className="font-mono text-[12px] uppercase tracking-[0.14em] text-accent">Now</span>
             <span className="mx-2 text-faint">/</span>
             {site.now}
           </span>
