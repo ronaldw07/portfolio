@@ -54,8 +54,10 @@ export function About() {
               people used it.
             </p>
           </div>
+        </Reveal>
 
-          <span className="mt-8 block max-w-[280px] overflow-hidden rounded-xl border border-line bg-paper">
+        <Reveal delay={80} className="flex flex-col gap-10">
+          <span className="block max-w-[280px] overflow-hidden rounded-xl border border-line bg-paper">
             <Image
               src={ME_PHOTO}
               alt="Ronald Wen"
@@ -64,9 +66,7 @@ export function About() {
               className="h-auto w-full"
             />
           </span>
-        </Reveal>
 
-        <Reveal delay={80} className="flex flex-col gap-10">
           <dl className="flex flex-col gap-6">
             {facts.map((fact) => (
               <div key={fact.label}>
@@ -104,17 +104,17 @@ export function About() {
               my dog{DOG_NAME ? `, ${DOG_NAME}` : ""}.
             </p>
             {hasDogPhoto && (
-              <figure className="mt-6 max-w-[280px]">
-                <span className="block overflow-hidden rounded-xl border border-line bg-paper">
+              <figure className="mt-4 flex items-center gap-3">
+                <span className="block h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-line bg-paper">
                   <Image
                     src={DOG_PHOTO}
                     alt={DOG_NAME ? `${DOG_NAME}, my dog` : "My dog"}
-                    width={560}
-                    height={560}
-                    className="aspect-square h-auto w-full object-cover"
+                    width={128}
+                    height={128}
+                    className="h-full w-full object-cover"
                   />
                 </span>
-                <figcaption className="mt-2 text-[13px] text-faint">
+                <figcaption className="text-[13px] text-faint">
                   {DOG_NAME || "My dog"}
                 </figcaption>
               </figure>

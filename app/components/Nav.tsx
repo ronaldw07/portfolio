@@ -6,17 +6,26 @@ import { useEffect, useState } from "react";
 import { navLinks, site } from "@/lib/site";
 import { Dot } from "./Dot";
 
+/** Height of the bar, matching h-16. */
+const NAV_HEIGHT_PX = 64;
+
 export function Nav() {
   const pathname = usePathname();
   const isCaseStudy = pathname.startsWith("/work/");
   const [lifted, setLifted] = useState(false);
+  // The home page opens with the name drawn large, so the small one waits until that has scrolled away.
+  const [pastIntro, setPastIntro] = useState(true);
 
   useEffect(() => {
-    const onScroll = () => setLifted(window.scrollY > 24);
+    const onScroll = () => {
+      setLifted(window.scrollY > 24);
+      const intro = document.getElementById("intro");
+      setPastIntro(!intro || intro.getBoundingClientRect().bottom < NAV_HEIGHT_PX);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   return (
     <header
@@ -28,7 +37,14 @@ export function Nav() {
       }}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:px-10">
-        <Link href="/" className="pressable inline-flex items-center gap-2.5 font-serif text-[17px] tracking-tight">
+        <Link
+          href="/"
+          aria-hidden={!pastIntro}
+          tabIndex={pastIntro ? undefined : -1}
+          className={`pressable inline-flex items-center gap-2.5 font-serif text-[17px] tracking-tight transition-opacity duration-300 ${
+            pastIntro ? "opacity-100" : "pointer-events-none opacity-0"
+          }`}
+        >
           <Dot />
           {site.name}
         </Link>

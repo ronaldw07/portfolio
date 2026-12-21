@@ -7,17 +7,17 @@ export function Hero() {
         {site.positioning}
       </h1>
 
-      <div className="mt-6 grid gap-4 text-[15px] leading-relaxed text-muted lg:grid-cols-[minmax(0,36rem)_auto] lg:justify-between lg:gap-10">
+      <div className="mt-6 max-w-xl space-y-4 text-[15px] leading-relaxed text-muted">
         {site.intro.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
-        <a
-          href="#contact"
-          className="pressable mt-2 justify-self-start rounded-full bg-foreground px-7 py-3 text-[15px] text-background lg:mt-0 lg:self-start"
-        >
-          Get in touch
-        </a>
       </div>
+      <a
+        href="#contact"
+        className="pressable mt-8 inline-block rounded-full bg-foreground px-7 py-3 text-[15px] text-background"
+      >
+        Get in touch
+      </a>
     </section>
   );
 }
