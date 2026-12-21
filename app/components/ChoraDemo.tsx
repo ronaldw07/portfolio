@@ -67,6 +67,7 @@ const VIEWS = [
 type ViewId = (typeof VIEWS)[number]["id"] | "mirror";
 
 /** The notch opens from its closed size (185 x 32 of the 720 x 228 stage) when it scrolls into view. */
+const MENUS = ["File", "Edit", "View", "Go", "Window", "Help"];
 const NOTCH_CLOSED_CLIP = "inset(0 37% 86% 37% round 0 0 10px 10px)";
 const NOTCH_OPEN_CLIP = "inset(0 0 0 0 round 0 0 0 0)";
 const OPEN_MS = 500;
@@ -90,6 +91,17 @@ const ICON_REFLOW = 30;
 /** Stage is drawn at a fixed size and scaled to fit, so every coordinate stays literal. */
 const STAGE_WIDTH = 720;
 const STAGE_HEIGHT = 228;
+/** Where the notch panel starts inside the stage. */
+const NOTCH_PANEL_LEFT = 24;
+/** Menu bar padding plus a little air before the notch. */
+const MENU_CLEARANCE_PX = 24;
+/**
+ * Menus may only run up to the notch's left edge. The stage is centered and at
+ * most STAGE_WIDTH wide, so that edge is the side margin plus the scaled panel offset.
+ */
+/** Room for "Finder" alone, which stays even when no menu fits. */
+const FINDER_MIN_WIDTH = "3rem";
+const MENUS_MAX_WIDTH = `max(${FINDER_MIN_WIDTH}, calc((100cqw - min(100cqw, ${STAGE_WIDTH}px)) / 2 + min(100cqw, ${STAGE_WIDTH}px) * ${NOTCH_PANEL_LEFT / STAGE_WIDTH} - ${MENU_CLEARANCE_PX}px))`;
 /** The app's header sits level with the physical notch, higher than the old screenshots show. */
 const HEADER_LIFT = 8;
 const ICON_SLOT = 38;
@@ -232,7 +244,7 @@ export function ChoraDemo() {
     >
       <div
         ref={screen}
-        className="relative overflow-hidden rounded-[22px] border border-[#2a2e3a] pb-10 sm:pb-14"
+        className="@container relative overflow-hidden rounded-[22px] border border-[#2a2e3a] pb-10 sm:pb-14"
         style={{ background: SCREEN_BACKGROUND }}
       >
         <div
@@ -240,11 +252,14 @@ export function ChoraDemo() {
           className="absolute inset-x-0 top-0 flex h-[22px] justify-between bg-white/[0.06] px-3 text-[10px] leading-[22px] text-[#e9edf3]/75 sm:h-[26px] sm:px-4 sm:text-xs sm:leading-[26px]"
           style={{ fontFamily: "-apple-system, system-ui, sans-serif" }}
         >
-          <span>
-            <b className="mr-3 font-semibold text-[#e9edf3]">Finder</b>
-            <span className="hidden sm:inline">
-              File Edit View Go Window Help
-            </span>
+          {/* Menus that don't fit before the notch wrap onto a hidden second row, as on a real Mac. */}
+          <span className="flex h-full min-w-0 flex-wrap gap-x-3 overflow-hidden" style={{ maxWidth: MENUS_MAX_WIDTH }}>
+            <b className="font-semibold text-[#e9edf3]">Finder</b>
+            {MENUS.map((menu) => (
+              <span key={menu} className="hidden sm:inline">
+                {menu}
+              </span>
+            ))}
           </span>
           <span>4:12 PM</span>
         </div>
@@ -270,7 +285,7 @@ export function ChoraDemo() {
             <div
               className="absolute bg-black"
               style={{
-                left: 24,
+                left: NOTCH_PANEL_LEFT,
                 top: 0,
                 width: 672,
                 height: 212,
