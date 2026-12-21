@@ -25,7 +25,10 @@ type Field = {
   phase: Float32Array;
 };
 
-function sampleName(width: number, height: number, family: string): Field {
+/** Where the name sits inside the canvas: level with the text below it. */
+type NameBox = { left: number; top: number; width: number; height: number };
+
+function sampleName(width: number, height: number, box: NameBox, family: string): Field {
   const off = document.createElement("canvas");
   off.width = width;
   off.height = height;
@@ -33,12 +36,11 @@ function sampleName(width: number, height: number, family: string): Field {
 
   ctx.font = `400 100px ${family}`;
   const widthAt100 = ctx.measureText(site.name).width;
-  const fontSize = Math.min(((width * 0.84) / widthAt100) * 100, height * 0.3);
+  const fontSize = Math.min((box.width / widthAt100) * 100, box.height);
 
   ctx.font = `400 ${fontSize}px ${family}`;
-  ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(site.name, width / 2, height / 2);
+  ctx.fillText(site.name, box.left, box.top + box.height / 2);
   const { data } = ctx.getImageData(0, 0, width, height);
 
   let gap = 3;
@@ -78,6 +80,7 @@ function sampleName(width: number, height: number, family: string): Field {
 export function Intro() {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const nameRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current!;
@@ -153,7 +156,19 @@ export function Intro() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       await document.fonts.load(`400 100px ${family}`);
-      field = sampleName(width, height, family);
+      const origin = section.getBoundingClientRect();
+      const name = nameRef.current!.getBoundingClientRect();
+      field = sampleName(
+        width,
+        height,
+        {
+          left: name.left - origin.left,
+          top: name.top - origin.top,
+          width: name.width,
+          height: name.height,
+        },
+        family,
+      );
       if (reduceMotion) {
         field.x.set(field.hx);
         field.y.set(field.hy);
@@ -200,24 +215,20 @@ export function Intro() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative h-[75svh] w-full overflow-hidden">
+    <section ref={sectionRef} className="relative overflow-hidden">
       <p className="sr-only">{site.name}</p>
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
-      <p className="absolute inset-x-6 bottom-24 flex items-center justify-center gap-2.5 text-center text-[14px] text-foreground">
-        <Dot live />
-        <span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">Now</span>
-          <span className="mx-2 text-faint">/</span>
-          {site.now}
-        </span>
-      </p>
-      <a
-        href="#intro-end"
-        className="scroll-cue absolute bottom-10 left-1/2 -translate-x-1/2 font-mono text-[11px] uppercase tracking-[0.2em] text-faint"
-      >
-        Scroll
-      </a>
-      <span id="intro-end" className="absolute bottom-0" />
+      <div className="mx-auto max-w-6xl px-6 pt-24 pb-4 sm:px-10">
+        <div ref={nameRef} aria-hidden="true" className="h-16 sm:h-32" />
+        <p className="relative mt-5 flex items-baseline gap-2.5 text-[14px] text-foreground">
+          <Dot live />
+          <span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">Now</span>
+            <span className="mx-2 text-faint">/</span>
+            {site.now}
+          </span>
+        </p>
+      </div>
     </section>
   );
 }
