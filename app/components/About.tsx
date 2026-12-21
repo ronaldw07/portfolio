@@ -13,7 +13,7 @@ const DOG_NAME = "Coco";
 const facts = [
   { label: "Based in", value: "San Francisco, CA" },
   { label: "Studying", value: "Computer Science and Informatics, UC Irvine" },
-  { label: "Fellowship", value: "Break Through Tech AI Studio × Chewy" },
+  { label: "Fellowship", value: "Break Through Tech AI Studio × Chewy, completed 2026" },
 ];
 
 const currentlyLearning = [
@@ -43,13 +43,13 @@ export function About() {
               design only proves itself once someone is using it.
             </p>
             <p>
-              I&apos;m part of Break Through Tech&apos;s AI Studio fellowship,
-              on a team working with Chewy to detect AI-generated text. We
-              train on HC3, a corpus of paired human and ChatGPT answers,
-              building from TF-IDF and logistic regression up to a Keras
-              neural net, then stress test it against paraphrased AI text
-              to see where detectors break. The end product is a live
-              Streamlit demo anyone can paste text into. Outside of that, I&apos;m
+              I recently completed Break Through Tech&apos;s AI Studio
+              fellowship, on a team that worked with Chewy to detect
+              AI-generated text. We trained on HC3, a corpus of paired human
+              and ChatGPT answers, built from TF-IDF and logistic regression
+              up to a Keras neural net, then stress tested it against
+              paraphrased AI text to see where detectors break. We shipped a
+              live Streamlit demo anyone can paste text into. Now I&apos;m
               deliberately building range across the full product stack:
               management, design, and engineering, plus the AI, agent, and
               infrastructure layers most products now run on.
