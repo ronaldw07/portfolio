@@ -8,7 +8,7 @@ quoteBy: "Jayden, Chora tester"
 summary:
   problem: "Volume, calendar, timers and music live in separate apps, so checking any one of them pulls you out of what you're doing."
   did: "Designed and built a free Mac notch app end to end: per-app volume, an editable calendar, timers, and music with lyrics. Audited the calendar against Nielsen's heuristics and added VoiceOver and Reduce motion support."
-  result: "100+ people use it. Testers said they stopped switching apps to check their day. 39 versions shipped since September, each delivered by auto-update."
+  result: "100+ people use it. Testers said they stopped switching apps to check their day. 40 versions shipped since September, each delivered by auto-update."
 role: "Lead: product design and engineering"
 context: Free macOS app, built on the open-source boring.notch
 timeline: "Sep 2026 – present"
@@ -23,8 +23,8 @@ links:
   - { label: "Source", href: "https://github.com/ronaldw07/boring.notch" }
   - { label: "Upstream", href: "https://github.com/TheBoredTeam/boring.notch" }
 metrics:
-  - { value: "39", label: "versions shipped since September 2026" }
-  - { value: "29", label: "signed releases delivered by in-app auto-update" }
+  - { value: "40", label: "versions shipped since September 2026" }
+  - { value: "30", label: "signed releases delivered by in-app auto-update" }
   - { value: "100+", label: "users whose feedback shaped the roadmap" }
 order: 1
 ---
@@ -94,8 +94,9 @@ I audited the calendar tab in the real app.
 
 - **Fixed:** the notch closed too soon after the pointer left, and the resize
   arrows flickered.
-- **Still open:** the details box covers the Undo message, and the 1 to 5 tab
-  shortcuts aren't shown anywhere.
+- **Fixed later:** the details box covered the Undo message, so the first
+  click only closed the box, and the 1 to 5 tab shortcuts weren't shown
+  anywhere. Undo now sits above the box, and each tab's hint names its key.
 
 ## What shipped
 
