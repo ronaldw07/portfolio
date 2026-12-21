@@ -49,6 +49,7 @@ export function Footer() {
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">
             © {new Date().getFullYear()} {site.name} · {site.location}
           </p>
+          <p className="text-[12px] text-faint">Cookieless analytics count page views, nothing personal.</p>
           <div className="flex gap-6 font-mono text-[11px] uppercase tracking-[0.1em] text-faint">
             <Link href="/privacy" className="pressable link-underline">
               Privacy

@@ -3,7 +3,6 @@ import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
-import { CookieConsent } from "./components/CookieConsent";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -57,7 +56,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Nav />
         <main className="flex-1">{children}</main>
         <Footer />
-        <CookieConsent />
         <Analytics />
       </body>
     </html>

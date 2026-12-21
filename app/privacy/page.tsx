@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="September 2026">
+    <LegalPage title="Privacy Policy" updated="December 2026">
       <p>
         This site is a personal portfolio. It collects very little, and this
         page explains exactly what.
@@ -32,10 +32,7 @@ export default function PrivacyPage() {
 
       <h2>Cookies</h2>
       <p>
-        The only cookie-like storage this site uses is a single entry in your
-        browser&apos;s local storage that remembers you dismissed the cookie
-        notice, so it doesn&apos;t show again. Nothing is sent anywhere as a
-        result of it.
+        This site sets no cookies and stores nothing in your browser.
       </p>
 
       <h2>Third-party links</h2>
