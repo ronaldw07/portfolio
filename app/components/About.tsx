@@ -54,6 +54,33 @@ export function About() {
               people used it.
             </p>
           </div>
+
+          <div className="mt-10">
+            <h3 className="font-mono text-[12px] uppercase tracking-[0.1em] text-faint">
+              Outside of work
+            </h3>
+            <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted">
+              You&apos;ll usually find me playing volleyball, at the gym, or
+              trying a new food spot (add me on Beli). And I love playing with
+              my dog{DOG_NAME ? `, ${DOG_NAME}` : ""}.
+            </p>
+            {hasDogPhoto && (
+              <figure className="mt-4 flex items-center gap-3">
+                <span className="block h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-line bg-paper">
+                  <Image
+                    src={DOG_PHOTO}
+                    alt={DOG_NAME ? `${DOG_NAME}, my dog` : "My dog"}
+                    width={128}
+                    height={128}
+                    className="h-full w-full object-cover"
+                  />
+                </span>
+                <figcaption className="text-[13px] text-faint">
+                  {DOG_NAME || "My dog"}
+                </figcaption>
+              </figure>
+            )}
+          </div>
         </Reveal>
 
         <Reveal delay={80} className="flex flex-col gap-10">
@@ -93,33 +120,6 @@ export function About() {
               </dd>
             </div>
           </dl>
-
-          <div>
-            <h3 className="font-mono text-[12px] uppercase tracking-[0.1em] text-faint">
-              Outside of work
-            </h3>
-            <p className="mt-2 max-w-[280px] text-[15px] leading-relaxed text-muted">
-              You&apos;ll usually find me playing volleyball, at the gym, or
-              trying a new food spot (add me on Beli). And I love playing with
-              my dog{DOG_NAME ? `, ${DOG_NAME}` : ""}.
-            </p>
-            {hasDogPhoto && (
-              <figure className="mt-4 flex items-center gap-3">
-                <span className="block h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-line bg-paper">
-                  <Image
-                    src={DOG_PHOTO}
-                    alt={DOG_NAME ? `${DOG_NAME}, my dog` : "My dog"}
-                    width={128}
-                    height={128}
-                    className="h-full w-full object-cover"
-                  />
-                </span>
-                <figcaption className="text-[13px] text-faint">
-                  {DOG_NAME || "My dog"}
-                </figcaption>
-              </figure>
-            )}
-          </div>
         </Reveal>
       </div>
     </section>
