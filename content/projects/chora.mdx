@@ -8,7 +8,7 @@ quoteBy: "Jayden, Chora tester"
 summary:
   problem: "Volume, calendar, timers and music live in separate apps, so checking any one of them pulls you out of what you're doing."
   did: "Designed and built a free Mac notch app end to end: per-app volume, an editable calendar, timers, and music with lyrics. Audited the calendar against Nielsen's heuristics and added VoiceOver and Reduce motion support."
-  result: "100+ people have tried it. Testers said they stopped switching apps to check their day. 40 versions shipped since September, each delivered by auto-update."
+  result: "100+ people have tried it. Testers said they stopped switching apps to check their day. 41 versions shipped since September, each delivered by auto-update."
 role: "Lead: product design and engineering"
 context: Free macOS app, built on the open-source boring.notch
 timeline: "Sep 2026 – present"
@@ -23,8 +23,8 @@ links:
   - { label: "Source", href: "https://github.com/ronaldw07/boring.notch" }
   - { label: "Upstream", href: "https://github.com/TheBoredTeam/boring.notch" }
 metrics:
-  - { value: "40", label: "versions shipped since September 2026" }
-  - { value: "30", label: "signed releases delivered by in-app auto-update" }
+  - { value: "41", label: "versions shipped since September 2026" }
+  - { value: "31", label: "signed releases delivered by in-app auto-update" }
   - { value: "100+", label: "people tried it" }
 order: 1
 ---
@@ -97,6 +97,15 @@ I audited the calendar tab in the real app.
 - **Fixed later:** the details box covered the Undo message, so the first
   click only closed the box, and the 1 to 5 tab shortcuts weren't shown
   anywhere. Undo now sits above the box, and each tab's hint names its key.
+
+### Making it feel instant
+
+The calendar lagged as the notch opened. I measured it instead of guessing:
+the app was rebuilding the whole month of events on every frame of the
+animation. Now it rebuilds only when something changes. The same measuring
+showed Chora checking Spotify twice a second all day, so with the notch closed
+it now checks every 10 seconds. Idle processor use fell from about 2.4% of a
+core to 0.5%.
 
 ## What shipped
 
